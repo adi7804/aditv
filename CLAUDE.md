@@ -63,5 +63,9 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Nowe odcinki: `epCheck` pyta serwer o ulubione i zaczęte seriale (najwyżej 40, co 6 godzin, nie w trakcie oglądania). Otwarcie serialu kasuje znaczek.
 - Wyłącznik (`slp`) zatrzymuje odtwarzanie, telewizora nie wyłącza.
 
+## Ostatnie kanały i podobne tytuły
+- `rch`: ostatnio oglądane kanały (po 8 s oglądania). Przycisk w odtwarzaczu i strzałka w lewo przy ukrytym pasku wracają na poprzedni kanał.
+- Podobne: `recommendations` z TMDB, tylko tytuły z biblioteki. Bez klucza albo przy mniej niż 4 trafieniach: ta sama kategoria.
+
 ## Stan (22.12.2026)
-Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
+Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
