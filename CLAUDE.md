@@ -67,5 +67,11 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - `rch`: ostatnio oglądane kanały (po 8 s oglądania). Przycisk w odtwarzaczu i strzałka w lewo przy ukrytym pasku wracają na poprzedni kanał.
 - Podobne: `recommendations` z TMDB, tylko tytuły z biblioteki. Bez klucza albo przy mniej niż 4 trafieniach: ta sama kategoria.
 
+## Obejrzane, czołówka, wygląd napisów, aktorzy
+- `seen` (film `vod:ID`, odcinek `ep:ID`) od 93% filmu, `sn` to liczba obejrzanych odcinków do paska na okładce. `cont[serial].id` wskazuje następny odcinek.
+- Czołówka: `intro[serial]={f,t,a}` w sekundach, zaznacza ją Adi. Działa, gdy czołówka jest w tym samym miejscu odcinka.
+- Napisy: `sst` (rozmiar, kolor, tło) na stałe, przesunięcie `P.so` tylko dla bieżącego filmu (`setSubtitlePosition`, plus to później).
+- Aktorzy: `person/combined_credits` z TMDB, tylko tytuły z biblioteki, potrzebny klucz.
+
 ## Stan (22.12.2026)
-Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
+Wersja 1.7.0 dodaje obejrzane, pomijanie czołówki, wygląd napisów i filmy z aktorem. Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
