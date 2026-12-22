@@ -74,5 +74,11 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Aktorzy: `credits` ze zdjęciami i `person/combined_credits` z TMDB, tylko tytuły z biblioteki, potrzebny klucz.
 - Dźwięk i napisy na stronie filmu (`trkBox`, `want`): lista z nagłówka MKV. Przy jednym połączeniu na koncie czytamy ją dopiero po kliknięciu. Bez listy wybiera się sam język.
 
+## Program kanału i archiwum
+- Kanały i przycisk Program pokazują też to, co było. Pełna tabela: `epgFull` (`get_simple_data_table`), krótka na wiersze: `epgGet`. Widok: `gdLoad`, `gdDraw`, `gdPick`.
+- `ar` w kanale to liczba dni archiwum (`tv_archive_duration`), 0 bez archiwum. `canArc` mówi, czy program da się odtworzyć.
+- Archiwum odtwarza `play(i,null,0,program)`, adres buduje `arcUrl` (trzy postacie, działająca zapamiętana w `arcv`), godzina w strefie serwera. Przewijanie to nowe połączenie od innej minuty, dlatego skoki są co minutę.
+- Po nagraniu leci następny program, a po dogonieniu anteny kanał na żywo.
+
 ## Stan (22.12.2026)
-Wersja 1.7.0 dodaje obejrzane, pomijanie czołówki, wygląd napisów i filmy z aktorem. Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
+Wersja 1.7.0 dodaje też wcześniejsze programy i archiwum. Wersja 1.7.0 dodaje obejrzane, pomijanie czołówki, wygląd napisów i filmy z aktorem. Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
