@@ -38,5 +38,13 @@ Dwa rzędy na Starcie: filmy i seriale. Ranking tygodnia z TMDB (trending/week),
 Klucz API TMDB Adi wpisuje sam na telewizorze (Ustawienia, Włącz Top 10). Nigdy nie zapisuj go w plikach.
 Filmweb nie ma oficjalnego API, dlatego nie jest źródłem.
 
+## Gry dla dzieci i Nasze zwierzątka
+Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (tylko przy starcie, zabawy nie przerywa).
+- `gry/zrodlo/`, `zwierzatka/zrodlo/`: `index.html` to cała aplikacja, obok `config.xml`, ikona i czcionki.
+- `wspolne/start.js`: starter obu gier. `narzedzia/zbuduj_gry.py`: buduje `aktualizacja.json`, `.wgt` i `podglad-*.html`.
+- Po zmianie: podnieś `version` w `config.xml` tej gry, uruchom `python narzedzia/zbuduj_gry.py`, pokaż podgląd, po zgodzie wyślij na `main`.
+- Nie zmieniaj identyfikatorów `GryDzieci1` i `Zwierzaki1` ani kluczy `zabawy`, `praca*`, `zwierzatka` w localStorage: tam są zapisy dzieci. Nowy kod musi czytać stare zapisy.
+- Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
+
 ## Stan (22.12.2026)
 Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
