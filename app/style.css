@@ -63,6 +63,8 @@ section>h2,.pg>h1{padding:0 4rem;font-size:1.75rem;font-weight:700;margin-bottom
 .row .card.t10:nth-child(10):not(.cw):not(.live):focus .nm,.row .card.t10:nth-child(10):not(.cw):not(.live):hover .nm{left:13.4rem}
 .pb{position:absolute;inset:auto 0 0;height:.4rem;background:rgba(255,255,255,.3)}.pb i{display:block;height:100%;background:var(--red)}
 .new{position:absolute;left:0;top:.9rem;background:var(--red);color:#fff;font-weight:750;font-size:1.05rem;padding:.12rem .7rem;border-radius:0 .25rem .25rem 0;z-index:1}
+.rt{position:absolute;right:.6rem;top:.6rem;z-index:1;background:rgba(0,0,0,.82);color:#fff;font-weight:800;font-size:1.3rem;line-height:1;padding:.45rem .6rem;border-radius:.35rem;font-variant-numeric:tabular-nums}
+.rt+.hrt{top:3.4rem}
 .hrt{position:absolute;right:.7rem;top:.7rem;z-index:1;background:rgba(0,0,0,.7);border-radius:50%;padding:.45rem}.hrt svg{fill:#fff;width:1.3rem;height:1.3rem}
 .chips{display:flex;gap:.8rem;overflow-x:auto;padding:.6rem 4rem 1rem;scrollbar-width:none}
 .chip{padding:.65rem 1.4rem;border-radius:.4rem;background:var(--up);font-weight:650;flex:none;white-space:nowrap}
@@ -114,5 +116,5 @@ html{font-size:calc(100vw/68)}
 .hero .po{right:3rem;height:26rem;top:13rem}.hero .sh{background:linear-gradient(transparent 25%,var(--bg) 94%)}
 section>h2,.pg>h1,.sub,.row,.chips,.grid,.srch{padding-left:2.4rem;padding-right:2.4rem}
 .det .in{grid-template-columns:1fr;padding:24rem 2.4rem 4rem;gap:2.4rem}.det .po{display:none}}
-@media(max-width:700px){html{font-size:calc(100vw/40)}#upd span{display:none}.hero{height:46rem}.hero h1{font-size:4rem}.card{width:12.4rem}.card.live,.card.cw{width:19rem}.grid{grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}.hero .po{height:18rem;right:2.4rem;top:11.5rem}}
+@media(max-width:700px){html{font-size:calc(100vw/40)}#upd span,#off span{display:none}.hero{height:46rem}.hero h1{font-size:4rem}.card{width:12.4rem}.card.live,.card.cw{width:19rem}.grid{grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}.hero .po{height:18rem;right:2.4rem;top:11.5rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

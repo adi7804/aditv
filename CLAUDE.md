@@ -39,4 +39,4 @@ Klucz API TMDB Adi wpisuje sam na telewizorze (Ustawienia, Włącz Top 10). Nigd
 Filmweb nie ma oficjalnego API, dlatego nie jest źródłem.
 
 ## Stan (22.12.2026)
-Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Na telewizorze trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu, Top 10 i autoaktualizację.
+Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
