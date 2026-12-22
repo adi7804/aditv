@@ -16,7 +16,7 @@ Dane serwera, login i hasło Adi wpisuje sam na telewizorze. Nigdy nie zapisuj i
 
 ## Wygląd
 Filmowy, w stylu serwisu VOD: czarne tło, białe napisy, jeden czerwony akcent, duży baner, rzędy okładek. Nie bajkowo.
-Zakładki: Start, Kanały, Filmy, Seriale, Nowo dodane, Nowości, Ulubione. Przycisk Aktualizuj odświeża listę.
+Zakładki: Start, Kanały, Sport, Filmy, Seriale, Nowo dodane, Nowości, Ulubione. Przycisk Aktualizuj odświeża listę.
 Wszystko musi działać na dotyk i na pilot, także przy ekranie w pionie.
 
 ## Aktualizacje przez GitHub
@@ -57,5 +57,11 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Wydarzenia bierzemy z EPG kanałów sportowych (polskich, jeśli są), rozpoznaje je lista wyrażeń `DY` i `NOEV`. Flashscore zabrania kopiowania danych, nie używaj go.
 - Przypomnienia: `aditv.rem`, sprawdzane co 10 s, tylko gdy aplikacja działa. Okno `#rem` jest nad wszystkim, także nad odtwarzaczem.
 
+## Kategorie, wersje, nowe odcinki, wyłącznik
+- `RAW` to wszystko z serwera (zapisywane w IndexedDB), `D` to widok po `build()`: bez ukrytych kategorii, z połączonymi wersjami. Po zmianie `hid` wywołaj `build()` i `render()`.
+- Wersje łączy ten sam numer TMDB albo ten sam oczyszczony tytuł i rok. `rep[klucz]` to okładka, `grp` lista wersji. Do ulubionych używaj `isFav`, nie `fav[...]`.
+- Nowe odcinki: `epCheck` pyta serwer o ulubione i zaczęte seriale (najwyżej 40, co 6 godzin, nie w trakcie oglądania). Otwarcie serialu kasuje znaczek.
+- Wyłącznik (`slp`) zatrzymuje odtwarzanie, telewizora nie wyłącza.
+
 ## Stan (22.12.2026)
-Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
+Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
