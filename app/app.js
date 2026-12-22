@@ -321,12 +321,12 @@ function simTmdb(i,n){var k=ls('tmdb');if(!k||PREVIEW||D.demo)return Promise.res
 function simCat(i){var cs={},me=rep[key(i)];vers(key(i)).forEach(function(v){cs[v.c]=1});function r(x){return parseFloat(rate(x).replace(',','.'))||5}function sc(x){return r(x)-(x.y&&i.y?Math.min(6,Math.abs(x.y-i.y)*.25):3)}return D[i.t].filter(function(x){return key(x)!==me&&inCat(x,function(c){return cs[c]})}).map(function(x){return {x:x,s:sc(x)}}).sort(function(a,b){return b.s-a.s}).slice(0,20).map(function(o){return o.x})}
 function simShow(o,i,n){if(o.sim)return;o.sim=1;simTmdb(i,n).then(function(l){var b=$('.sim',o.el);if(!b||!document.contains(b))return;var h='Może Ci się spodobać';if(l.length<4){h='Z tej samej kategorii';l=simCat(i)}b.innerHTML=rowH(h,l.slice(0,20))})}
 /* ---------- odtwarzacz ---------- */
-var P=null,fit=false;
+var P=null;
 function url(i,ep,ext){var a=acc,b='/'+encodeURIComponent(a.user)+'/'+encodeURIComponent(a.pass)+'/';return i.t==='live'?a.url+'/live'+b+i.id+'.'+ext:i.t==='vod'?a.url+'/movie'+b+i.id+'.'+i.x:a.url+'/series'+b+ep.id+'.'+ep.x}
 function pbtn(p,h,cls){return '<button class="btn f'+(cls||'')+'" data-p="'+p+'">'+h+'</button>'}
 function play(i,S,at){var prev=P?P.prev:document.activeElement;stop(true);
  var ep=S&&S.l[S.n],live=i.t==='live';P={i:i,S:S,ep:ep,live:live,at:at||0,t:0,d:0,on:true,prev:prev,pk:live?null:ep?'ep:'+ep.id:key(i),ext:'ts',id:Math.random(),tr:{a:[],s:[]},au:-1,su:-1};var me=P;
- $('#player').innerHTML=(D.demo?'<div id="fake"></div>':TV?'<object id="av" type="application/avplayer"></object>':'<video id="vid" playsinline></video>')+'<div id="pl"><div id="msg">Wczytuję…</div><button class="ic f x" data-p="close">'+ic('back')+'Wróć</button><div class="g"><h2></h2><p class="epg"></p><p class="res"></p>'+(live?'<div class="bar lv"><span class="bt"><i></i></span></div>':'<div class="bar f" tabindex="0" role="slider" aria-label="Przewijanie"><span class="bt"><i></i></span><b class="skb" hidden></b></div><div class="tm"><span>0:00</span><span></span></div>')+'<div class="act">'+pbtn('toggle','',' p')+(live?(lastCh()?pbtn('last',ic('back')+'<span class="lc">'+esc(lastCh().n)+'</span>'):'')+pbtn('prev',ic('up')+'Kanał')+pbtn('next',ic('dn')+'Kanał')+pbtn('guide','Program'):pbtn('rw',ic('rw')+'10 s')+pbtn('ff','30 s'+ic('ff'))+(S&&S.n<S.l.length-1?pbtn('next','Następny odcinek'):''))+pbtn('tracks','Dźwięk i napisy')+pbtn('sleep',slpTxt())+pbtn('fit',fitTxt())+'<button class="btn f'+(isFav(key(i))?' on':'')+'" data-fav="'+esc(key(i))+'">'+ic('star')+'Ulubione</button></div></div></div><div id="sub"></div>';
+ $('#player').innerHTML=(D.demo?'<div id="fake"></div>':TV?'<object id="av" type="application/avplayer"></object>':'<video id="vid" playsinline></video>')+'<div id="pl"><div id="msg">Wczytuję…</div><button class="ic f x" data-p="close">'+ic('back')+'Wróć</button><div class="g"><h2></h2><p class="epg"></p><p class="res"></p>'+(live?'<div class="bar lv"><span class="bt"><i></i></span></div>':'<div class="bar f" tabindex="0" role="slider" aria-label="Przewijanie"><span class="bt"><i></i></span><b class="skb" hidden></b></div><div class="tm"><span>0:00</span><span></span></div>')+'<div class="act">'+pbtn('toggle','',' p')+(live?(lastCh()?pbtn('last',ic('back')+'<span class="lc">'+esc(lastCh().n)+'</span>'):'')+pbtn('prev',ic('up')+'Kanał')+pbtn('next',ic('dn')+'Kanał')+pbtn('guide','Program'):pbtn('rw',ic('rw')+'10 s')+pbtn('ff','30 s'+ic('ff'))+(S&&S.n<S.l.length-1?pbtn('next','Następny odcinek'):''))+pbtn('tracks','Dźwięk i napisy')+pbtn('sleep',slpTxt())+'<button class="btn f'+(isFav(key(i))?' on':'')+'" data-fav="'+esc(key(i))+'">'+ic('star')+'Ulubione</button></div></div></div><div id="sub"></div>';
  $('#pl h2').textContent=title(i);if(ep)$('#pl .epg').textContent=ep.t;
  $$('#layers .layer').forEach(function(l){l.classList.add('under')});document.body.classList.add('play');btn();pfoc();osd();dragBar();
  if(live){epgLive(me);rchWatch(me)}
@@ -343,17 +343,8 @@ function startAV(me){var A=webapis.avplay;try{A.close()}catch(e){}
    function go(){if(P!==me)return;try{A.play()}catch(e){return fail(me)}setTimeout(function(){readTracks(me,0)},700)}
    if(me.at>0)A.seekTo(Math.floor(me.at*1000),go,go);else go()},function(){fail(me)})}catch(e){fail(me)}}
 /* ---------- obraz: proporcje i rozdzielczosc ---------- */
-/* powiekszenie: 1) wycinek obrazu (wg dokumentacji tylko ekrany B2B, ale probujemy), 2) obraz wiekszy niz ekran, 3) rozciagniecie.
-   Plik 16:9 ma pasy nagrane na stale, wiec przyjmujemy typowy film 2,39:1 */
-function rect(){if(!TV)return '';var A=webapis.avplay,k=1920/document.documentElement.clientWidth,h=Math.round(innerHeight*k),s=1920/h,r=P&&P.res,a=r&&r[1]?r[0]/r[1]:0,wide=a>s*1.02,tall=a&&a<s*.98,z=wide?a/s:tall?s/a:2.39/s;
- function norm(m){try{A.setVideoRoi(0,0,1,1)}catch(e){}try{A.setDisplayRect(0,0,1920,h)}catch(e){}try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_'+m)}catch(e){}}
- norm('LETTER_BOX');if(!fit||!a||z<1.02)return '';
- var w=1/z;try{A.setVideoRoi(tall?0:(1-w)/2,wide?0:(1-w)/2,tall?1:w,wide?1:w);try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN')}catch(e){}return 'roi'}catch(e){}
- try{A.setDisplayRect(-Math.round(960*(z-1)),-Math.round(h/2*(z-1)),Math.round(1920*z),Math.round(h*z));return 'rect'}catch(e){}
- if(wide){norm('FULL_SCREEN');return 'stretch'}norm('LETTER_BOX');return 'no'}
-function fitTxt(){return fit?'Obraz: powiększony':'Obraz: oryginalny'}
-function toggleFit(){fit=!fit;var h=rect(),v=$('#vid');if(v){v.style.objectFit=fit?'cover':'';h='roi'}if(D.demo)h='roi';if(h==='no')fit=false;var b=$('[data-p=fit]');if(b)b.textContent=fitTxt();
- toast(h==='no'?'Ten telewizor nie pozwala powiększyć obrazu. Pasy są nagrane w pliku filmu.':!fit?'Obraz w oryginalnych proporcjach':h==='stretch'?'Obraz rozciągnięty w pionie (sposób 3)':'Obraz powiększony, brzegi są przycięte'+(D.demo?'':h==='roi'?' (sposób 1)':' (sposób 2)'))}
+/* zawsze caly kadr, w oryginalnych proporcjach: Adi nie chce ucinania ani rozciagania */
+function rect(){if(!TV)return;var A=webapis.avplay,k=1920/document.documentElement.clientWidth;try{A.setDisplayRect(0,0,1920,Math.round(innerHeight*k))}catch(e){}try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX')}catch(e){}}
 function resName(w,h){return w>=3200||h>=1800?'4K':w>=2300||h>=1300?'2K':w>=1700||h>=1000?'Full HD':w>=1200||h>=700?'HD':'SD'}
 function resText(r){return r&&r[0]?resName(r[0],r[1])+' · '+r[0]+'×'+r[1]+(r[2]?' · '+r[2]:''):''}
 function codec(c){c=String(c||'').toUpperCase();return /HEVC|H265|HVC1|HEV1/.test(c)?'HEVC':/H264|AVC/.test(c)?'H.264':/AV01|AV1/.test(c)?'AV1':c.slice(0,8)}
@@ -369,7 +360,7 @@ function readTracks(me,n){if(P!==me||!TV)return;var A=webapis.avplay,all=[],cur=
  var a=[],s=[];[].forEach.call(all,function(x){var e=x.extra_info;if(x.type==='AUDIO'){var c=+xi(e,'channels');a.push({x:x.index,l:xi(e,'language').toLowerCase(),n:lang(xi(e,'language'),a.length+1),d:[c>=8?'7.1':c>=6?'5.1':c===2?'stereo':c===1?'mono':'',xi(e,'fourCC').toUpperCase()].filter(Boolean).join(' · ')})}
   else if(x.type==='TEXT')s.push({x:x.index,l:xi(e,'track_lang').toLowerCase(),n:lang(xi(e,'track_lang'),s.length+1),d:''})});
  me.tr={a:a,s:s};[].forEach.call(cur,function(x){if(x.type==='AUDIO'&&me.au<0)me.au=x.index;if(x.type==='VIDEO'){var w=+xi(x.extra_info,'Width'),h=+xi(x.extra_info,'Height');if(w&&h)me.res=[w,h,codec(xi(x.extra_info,'fourCC'))]}});
- showRes();if(fit)rect();
+ showRes();
  if(!me.pref){me.pref=1;var al=ls('alang'),sl=ls('slang'),f=al&&a.filter(function(t){return t.l===al})[0],g=sl&&s.filter(function(t){return t.l===sl})[0];if(f&&f.x!==me.au)setAudio(f.x,true);setSub(g?g.x:-1,true)}
  if(!me.res&&n<8)setTimeout(function(){readTracks(me,n+1)},1500)}
 function trk(l,x){return l.filter(function(t){return t.x===x})[0]}
@@ -390,7 +381,7 @@ function tracksPanel(){var T=P.tr;function o(at,x,on,n,d){return '<button class=
 function guidePanel(){var me=P;panel('<h3>'+esc(me.i.n)+'</h3><div class="gl"><p>Pobieram program…</p></div><button class="btn f" data-x>Zamknij</button>','one');
  epgGet(me.i,30,true).then(function(l){var g=$('#trk .gl');if(!g||P!==me)return;var n=Date.now()/1e3;l=l.filter(function(p){return p.e>n});g.innerHTML=l.length?l.map(function(p){return '<div class="pr f'+(p.s<=n?' on':'')+'" tabindex="0"><i>'+day(p.s)+hm(p.s)+'</i><span><b>'+esc(p.t)+'</b>'+(p.d?'<small>'+esc(p.d)+'</small>':'')+'</span></div>'}).join(''):'<p>Serwer nie podaje programu dla tego kanału.</p>';if(l.length)foc($('.pr',g))})}
 /* ---------- odtwarzanie bez AVPlay (przegladarka) ---------- */
-function startV(me){var v=$('#vid');v.src=url(me.i,me.ep,me.live?'m3u8':me.ext);me.ext='m3u8';if(fit)v.style.objectFit='cover';v.onloadedmetadata=function(){me.d=isFinite(v.duration)?v.duration:0;if(me.at)v.currentTime=me.at;if(v.videoWidth){me.res=[v.videoWidth,v.videoHeight,''];showRes()}};v.onplaying=function(){msg('')};v.onwaiting=function(){msg('Wczytuję…')};v.ontimeupdate=function(){if(P===me&&!me.sk){me.t=v.currentTime;tick()}};v.onended=function(){if(P===me)ended()};v.onerror=function(){fail(me)};var p=v.play();if(p)p.catch(function(){})}
+function startV(me){var v=$('#vid');v.src=url(me.i,me.ep,me.live?'m3u8':me.ext);me.ext='m3u8';v.onloadedmetadata=function(){me.d=isFinite(v.duration)?v.duration:0;if(me.at)v.currentTime=me.at;if(v.videoWidth){me.res=[v.videoWidth,v.videoHeight,''];showRes()}};v.onplaying=function(){msg('')};v.onwaiting=function(){msg('Wczytuję…')};v.ontimeupdate=function(){if(P===me&&!me.sk){me.t=v.currentTime;tick()}};v.onended=function(){if(P===me)ended()};v.onerror=function(){fail(me)};var p=v.play();if(p)p.catch(function(){})}
 function epgLive(me){epgGet(me.i,6).then(function(l){if(P!==me)return;function draw(){if(P!==me)return;var n=Date.now()/1e3,c=l.filter(function(p){return p.e>n}),a=c[0],e=$('#pl .epg');if(a&&a.s<=n){e.textContent='Teraz: '+hm(a.s)+'–'+hm(a.e)+' '+a.t+(c[1]?'   ·   '+hm(c[1].s)+' '+c[1].t:'');$('#pl .bar i').style.width=(n-a.s)/(a.e-a.s)*100+'%'}else{e.textContent='';$('#pl .bar i').style.width='0'}setTimeout(draw,30000)}draw()})}
 /* ---------- czas i przewijanie ---------- */
 function tick(){if(!P||P.live)return;var t=$$('#pl .tm span');if(!t[0])return;var s=P.sk?P.sk.to:P.t;t[0].textContent=hms(s);t[1].textContent=P.d?hms(P.d):'';$('#pl .bar i').style.width=(P.d?Math.min(100,s/P.d*100):0)+'%';
@@ -425,7 +416,7 @@ document.addEventListener('click',function(e){
  if(P&&$('#trk')){var tk=e.target.closest('#trk');if(!tk){e.stopPropagation();return closePanel()}var tb=e.target.closest('button');if(!tb)return;var td=tb.dataset;if('x' in td)return closePanel();if(td.sl){closePanel();return setSleep(td.sl)}if(td.au){setAudio(+td.au);return closePanel()}if(td.su){setSub(+td.su);return closePanel()}return}
  if(P){var pl=$('#pl');if(pl.classList.contains('off')){e.stopPropagation();e.preventDefault();osd();return}}
  var b=e.target.closest('button,[data-k]');if(P&&!b){if(!e.target.closest('.bar'))$('#pl').classList.add('off');return}if(!b)return;var d=b.dataset;
- if(d.p){osd();if(d.p==='close')stop();else if(d.p==='toggle')toggle();else if(d.p==='rw')seek(-10);else if(d.p==='ff')seek(30);else if(d.p==='tracks')tracksPanel();else if(d.p==='last')goLast();else if(d.p==='sleep')sleepPanel();else if(d.p==='guide')guidePanel();else if(d.p==='fit')toggleFit();else step(d.p==='next'?1:-1)}
+ if(d.p){osd();if(d.p==='close')stop();else if(d.p==='toggle')toggle();else if(d.p==='rw')seek(-10);else if(d.p==='ff')seek(30);else if(d.p==='tracks')tracksPanel();else if(d.p==='last')goLast();else if(d.p==='sleep')sleepPanel();else if(d.p==='guide')guidePanel();else step(d.p==='next'?1:-1)}
  else if(d.fav)toggleFav(d.fav);else if('close' in d)closeTop();else if(d.open)open(d.open);
  else if(d.tab){tab=d.tab;render();foc($('.tab.on'))}else if('cats' in d)catsPanel(d.cats);else if('cat' in d){cat[tab]=d.cat;var sc=b.parentNode.scrollLeft;render();$('#view .chips').scrollLeft=sc;foc($('#view .chip.on'))}else if(d.spf){spf=d.spf;sportDraw()}else if(d.ev)sportOpen(d.ev);else if(d.seg){seg=d.seg;render();foc($('#view .chip.on'))}
  else if(b.id==='upd')update();else if(b.id==='cog')settings();else if(b.id==='off'){if(PREVIEW)toast('Na telewizorze ten przycisk zamknie aplikację');else quit()}else if(b.id==='find'){if(D){tab='search';render();foc($('#q'))}}
