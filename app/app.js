@@ -335,8 +335,10 @@ function play(i,S,at){var prev=P?P.prev:document.activeElement;stop(true);
  if(TV)startAV(me);else startV(me)}
 function pfoc(){foc($('#pl .bar.f')||$('[data-p=toggle]'))}
 function msg(m){var e=$('#msg');if(e){e.hidden=!m;e.textContent=m||''}}
-function fail(me){if(P!==me)return;if(me.live&&me.ext==='ts'){me.ext='m3u8';return TV?startAV(me):startV(me)}msg('Nie da się teraz odtworzyć tej pozycji. '+(me.live?'Spróbuj innego kanału.':'Spróbuj ponownie za chwilę.'));osd()}
+function fail(me){if(P!==me)return;if(me.live&&me.ext==='ts'){me.ext='m3u8';return TV?startAV(me):startV(me)}if(me.pre){me.pre=0;ls('hdr',0);msg('Wczytuję…');setTimeout(function(){if(P===me)startAV(me)},2500);return}msg('Nie da się teraz odtworzyć tej pozycji. '+(me.live?'Spróbuj innego kanału.':'Spróbuj ponownie za chwilę.'));osd()}
 function startAV(me){var A=webapis.avplay;try{A.close()}catch(e){}
+ /* konto z jednym polaczeniem: naglowek czytamy przed startem, po zerwaniu tego polaczenia */
+ if(!me.live&&me.hdr===undefined&&ls('hdr')===1&&!(+D.con>1)){me.hdr=null;probe(url(me.i,me.ep,me.ext),3500).then(function(h){me.hdr=h;me.pre=1;setTimeout(function(){if(P===me)startAV(me)},400)});return}
  try{A.open(url(me.i,me.ep,me.ext));
   A.setListener({onbufferingstart:function(){if(P===me)msg('Wczytuję…')},onbufferingcomplete:function(){if(P===me)msg('')},oncurrentplaytime:function(t){if(P===me&&!me.live&&!me.sk&&!me.sw){me.t=t/1000;tick()}},onstreamcompleted:function(){if(P===me)ended()},onerror:function(){fail(me)},onevent:function(){},onsubtitlechange:function(d,t,ty){if(P===me)subtitle(d,t,ty)},ondrmevent:function(){}});
   rect();A.prepareAsync(function(){if(P!==me)return;msg('');if(!me.live){try{me.d=A.getDuration()/1000}catch(e){}}
@@ -351,18 +353,49 @@ function codec(c){c=String(c||'').toUpperCase();return /HEVC|H265|HVC1|HEV1/.tes
 function bars(r){var a=r&&r[1]?r[0]/r[1]:0;return a>1.85?'Film szerszy niż ekran ('+a.toFixed(2).replace('.',',')+':1), stąd pasy na górze i dole':''}
 function showRes(){var e=$('#pl .res');if(e&&P&&P.res){var b=P.live?'':bars(P.res);e.innerHTML='<b class="q">'+resName(P.res[0],P.res[1])+'</b>'+esc(resText(P.res).replace(/^[^·]+· /,'')+(b?' · '+b:''))}}
 /* ---------- sciezki dzwieku i napisy ---------- */
-var LG={pl:'Polski',pol:'Polski',en:'Angielski',eng:'Angielski',de:'Niemiecki',ger:'Niemiecki',deu:'Niemiecki',fr:'Francuski',fre:'Francuski',fra:'Francuski',es:'Hiszpański',spa:'Hiszpański',it:'Włoski',ita:'Włoski',ru:'Rosyjski',rus:'Rosyjski',uk:'Ukraiński',ukr:'Ukraiński',cs:'Czeski',cze:'Czeski',ces:'Czeski',ja:'Japoński',jpn:'Japoński',ko:'Koreański',kor:'Koreański',tr:'Turecki',tur:'Turecki',pt:'Portugalski',por:'Portugalski'};
+/* ---------- jezyki sciezek ----------
+   Gdy telewizor nie podaje jezyka, czytamy go z naglowka pliku MKV, a na koncu rozpoznajemy po tresci napisow. */
+var LG={};('pl pol Polski|en eng Angielski|de ger deu Niemiecki|fr fre fra Francuski|es spa Hiszpański|it ita Włoski|ru rus Rosyjski|uk ukr Ukraiński|cs cze ces Czeski|sk slo slk Słowacki|ja jpn Japoński|ko kor Koreański|zh chi zho Chiński|tr tur Turecki|pt por Portugalski|nl dut nld Niderlandzki|sv swe Szwedzki|no nor nob nb Norweski|da dan Duński|fi fin Fiński|hu hun Węgierski|ro rum ron Rumuński|bg bul Bułgarski|el gre ell Grecki|hr hrv Chorwacki|sr srp Serbski|sl slv Słoweński|lt lit Litewski|lv lav Łotewski|et est Estoński|ar ara Arabski|he heb iw Hebrajski|hi hin Hindi|th tha Tajski|vi vie Wietnamski|id ind Indonezyjski|ms may msa Malajski|is ice isl Islandzki|ca cat Kataloński|eu baq eus Baskijski|gl glg Galicyjski|fa per fas Perski|ta tam Tamilski|te tel Telugu|fil tgl Filipiński').split('|').forEach(function(r){r=r.split(' ');var n=r.pop();r.forEach(function(c){LG[c]=n})});
 /* extra_info bywa niepoprawnym JSON-em, dlatego czytamy pola wyrazeniem */
-function xi(s,k){if(s&&typeof s==='object')return s[k]==null?'':String(s[k]);var m=String(s||'').match(new RegExp('"?'+k+'"?\\s*:\\s*"?\\s*([^",}]*)','i'));return m?m[1].trim():''}
-function lang(c,n){c=String(c||'').toLowerCase().trim();return LG[c]||LG[c.slice(0,2)+(c.charAt(2)==='-'?'':'?')]||(c&&!/^(und|unk|notset|none|null)$/.test(c)?c.toUpperCase():'Ścieżka '+n)}
+function xi(s,k){if(s&&typeof s==='object')return s[k]==null?'':String(s[k]);var m=String(s||'').match(new RegExp('"?\\b'+k+'"?\\s*:\\s*"?\\s*([^",}]*)','i'));return m?m[1].trim():''}
+function lcode(c){c=String(c||'').toLowerCase().replace(/[^a-z\-_]/g,'');if(LG[c])return c;var h=c.split(/[-_]/)[0];return LG[h]?h:/^(|und|unk|unknown|notset|none|null|mis|mul|zxx|qaa)$/.test(h)?'':h}
+function lname(c){return LG[c]||c.toUpperCase()}
+function lsame(a,b){return !!a&&!!b&&lname(a)===lname(b)}
+/* nazwa wpisana w pliku, np. "Polish Forced", tez zdradza jezyk */
+var LN=[['pl',/pol(ish|ski|skie)|lektor/i],['en',/engl|angiel/i],['de',/german|deutsch|niemiec/i],['fr',/french|fran[cç]/i],['es',/spanish|espa|hiszp/i],['it',/ital|włos/i],['ru',/russ|rosyj|русск/i],['uk',/ukrai|укра/i],['cs',/czech|czesk|češt/i]];
+function lguess(n){for(var x=0;x<LN.length;x++)if(LN[x][1].test(n||''))return LN[x][0];return ''}
+/* ostateczne nazwy: bez jezyka zostaje "Nieznany jezyk", powtorzone dostaja numer */
+function nameTracks(l){var c={},k={};l.forEach(function(t){t.n=t.l?lname(t.l):'Nieznany język';c[t.n]=(c[t.n]||0)+1});l.forEach(function(t){if(c[t.n]>1&&!t.t){k[t.n]=(k[t.n]||0)+1;t.n+=' '+k[t.n]}})}
+function ebml(b,at,end,fn){while(at<end){var f=b[at],n=1,m=128;if(!f)return at;while(!(f&m)){n++;m>>=1}if(n>4||at+n>=end)return at;var id=0,x;for(x=0;x<n;x++)id=id*256+b[at+x];var p=at+n;f=b[p];n=1;m=128;if(!f)return at;while(!(f&m)){n++;m>>=1}if(p+n>end)return at;var sz=f&(m-1),un=sz===m-1;for(x=1;x<n;x++){sz=sz*256+b[p+x];if(b[p+x]!==255)un=false}p+=n;if(un)sz=Infinity;var r=fn(id,p,sz);if(r===false)return at;at=r===true?p:p+sz}return at}
+function txt(b,p,n){var s='';for(var x=0;x<n&&b[p+x];x++)s+=String.fromCharCode(b[p+x]);try{return decodeURIComponent(escape(s))}catch(e){return s}}
+/* oddaje null, gdy trzeba doczytac wiecej; {a,s} po znalezieniu listy sciezek; false, gdy to nie MKV */
+function mkvTracks(b,len){if(len<4)return null;if(b[0]!==0x1A||b[1]!==0x45||b[2]!==0xDF||b[3]!==0xA3)return false;var out=null;
+ ebml(b,0,len,function(id,p,sz){if(id===0x18538067)return true;if(id===0x1F43B675){out=out||false;return false}if(id!==0x1654AE6B)return p+sz<=len?undefined:false;if(p+sz>len)return false;
+  out={a:[],s:[]};ebml(b,p,p+sz,function(id,p,sz){if(id!==0xAE)return;var t={ty:0,l:'',n:'',c:'',f:0},l2='';ebml(b,p,p+sz,function(id,p,sz){if(id===0x83)t.ty=b[p];else if(id===0x86)t.c=txt(b,p,sz);else if(id===0x22B59C)t.l=txt(b,p,sz);else if(id===0x22B59D)l2=txt(b,p,sz);else if(id===0x536E)t.n=txt(b,p,sz);else if(id===0x55AA)t.f=b[p+sz-1]});
+   t.l=lcode(l2)||(t.l?lcode(t.l):'')||lguess(t.n)||(!t.l&&!l2?'eng':'');if(t.ty===2)out.a.push(t);else if(t.ty===17)out.s.push(t)});return false});return out}
+var hdC={};
+function probe(u,ms){if(hdC[u])return Promise.resolve(hdC[u]);if(!window.fetch||!window.AbortController)return Promise.resolve(null);var c=new AbortController(),tm;
+ return new Promise(function(ok){function end(r){clearTimeout(tm);try{c.abort()}catch(e){}if(r)hdC[u]=r;ok(r||null)}tm=setTimeout(function(){end(null)},ms);
+  fetch(u,{signal:c.signal,cache:'no-store'}).then(function(r){if(!r.ok||!r.body)return end(null);var d=r.body.getReader(),b=new Uint8Array(1<<18),n=0;(function go(){d.read().then(function(x){if(x.done)return end(null);var v=x.value;if(n+v.length>b.length){var q=new Uint8Array(Math.max(b.length*2,n+v.length));q.set(b.subarray(0,n));b=q}b.set(v,n);n+=v.length;var t=mkvTracks(b,n);if(t)return end(t);if(t===false||n>6e6)return end(null);go()}).catch(function(){end(null)})})()}).catch(function(){end(null)})})}
+/* laczenie list: telewizor moze pominac sciezki, ktorych nie umie, wiec dopasowujemy tylko przy zgodnej liczbie */
+function mergeHdr(me){var h=me.hdr;if(!h)return;function put(l,m){if(l.length!==m.length)return false;l.forEach(function(t,x){var o=m[x];if(!t.l&&o.l)t.l=o.l;var pic=/PGS|VOBSUB|DVBSUB/i.test(o.c),d=[o.f?'wymuszone':'',pic?'obrazkowe, bez obsługi':'',o.n&&!lguess(o.n)?o.n.slice(0,24):/sdh|\bcc\b/i.test(o.n)?'SDH':/forced|wymusz/i.test(o.n)&&!o.f?'wymuszone':''].filter(Boolean);if(d.length&&!t.h){t.d=[t.d].concat(d).filter(Boolean).join(' · ');t.h=1}});return true}
+ put(me.tr.a,h.a);put(me.tr.s,h.s)||put(me.tr.s,h.s.filter(function(t){return /^S_TEXT/i.test(t.c)}))}
+function noLang(me){return me.tr.a.concat(me.tr.s).some(function(t){return !t.l})}
+function applyPref(me){if(me.pref)return;me.pref=1;var al=ls('alang'),sl=ls('slang'),f=me.tr.a.filter(function(t){return lsame(t.l,al)})[0],g=me.tr.s.filter(function(t){return lsame(t.l,sl)&&!/wymusz|obrazk/.test(t.d)})[0];if(f&&!lsame((trk(me.tr.a,me.au)||{}).l,al))setAudio(f.x,true);setSub(g?g.x:-1,true)}
+function trkDone(me){if(P!==me)return;mergeHdr(me);nameTracks(me.tr.a);nameTracks(me.tr.s);applyPref(me);if($('#trk .cols'))tracksPanel()}
+/* rozpoznanie po tresci: [jezyk, znaki, czeste slowa] */
+var LT_=[['pl',/[ąęłśżźćń]/g,/\b(nie|się|jest|że|tak|na|co|to|mnie)\b/g],['en',/$^/g,/\b(the|you|and|is|what|that|it|of|are)\b/g],['de',/[äöüß]/g,/\b(ich|nicht|das|und|ist|sie|der|wir)\b/g],['cs',/[ěřů]/g,/\b(je|se|to|na|jsem|co|ale)\b/g],['es',/[ñ¿¡]/g,/\b(que|no|el|la|es|por|una|está)\b/g],['fr',/[çêèà]/g,/\b(je|vous|est|pas|les|une|que|c'est)\b/g],['it',/[èòì]/g,/\b(che|non|di|sono|per|una|il)\b/g],['ru',/[ыэъё]/g,/[а-я]{2,}/g],['uk',/[іїєґ]/g,/[а-я]{2,}/g]];
+function sniff(t){var b='',m=0,s2=0;t=t.toLowerCase();LT_.forEach(function(l){var s=(t.match(l[1])||[]).length*2+(t.match(l[2])||[]).length;if(s>m){s2=m;m=s;b=l[0]}else if(s>s2)s2=s});return m>=5&&m>=s2*1.4?b:''}
+function sniffSub(t){var me=P,k=me&&trk(me.tr.s,me.su);if(!k||k.l)return;k.sx=(k.sx||'')+' '+t;if(k.sx.length<140)return;var l=sniff(k.sx);if(l){k.l=l;nameTracks(me.tr.s);ls('slang',l)}else k.sx=k.sx.slice(-600)}
 function readTracks(me,n){if(P!==me||!TV)return;var A=webapis.avplay,all=[],cur=[];try{all=A.getTotalTrackInfo()||[];cur=A.getCurrentStreamInfo()||[]}catch(e){}
  if(!all.length&&!cur.length){if(n<8)setTimeout(function(){readTracks(me,n+1)},1000);return}
- var a=[],s=[];[].forEach.call(all,function(x){var e=x.extra_info;if(x.type==='AUDIO'){var c=+xi(e,'channels');a.push({x:x.index,l:xi(e,'language').toLowerCase(),n:lang(xi(e,'language'),a.length+1),d:[c>=8?'7.1':c>=6?'5.1':c===2?'stereo':c===1?'mono':'',xi(e,'fourCC').toUpperCase()].filter(Boolean).join(' · ')})}
-  else if(x.type==='TEXT')s.push({x:x.index,l:xi(e,'track_lang').toLowerCase(),n:lang(xi(e,'track_lang'),s.length+1),d:''})});
- me.tr={a:a,s:s};[].forEach.call(cur,function(x){if(x.type==='AUDIO'&&me.au<0)me.au=x.index;if(x.type==='VIDEO'){var w=+xi(x.extra_info,'Width'),h=+xi(x.extra_info,'Height');if(w&&h)me.res=[w,h,codec(xi(x.extra_info,'fourCC'))]}});
+ if(!me.got){var a=[],s=[];[].forEach.call(all,function(x){var e=x.extra_info,l=lcode(xi(e,'track_lang'))||lcode(xi(e,'language'))||lcode(xi(e,'lang'));if(x.type==='AUDIO'){var c=+xi(e,'channels');a.push({x:x.index,l:l,d:[c>=8?'7.1':c>=6?'5.1':c===2?'stereo':c===1?'mono':'',xi(e,'fourCC').toUpperCase()].filter(Boolean).join(' · ')})}
+  else if(x.type==='TEXT')s.push({x:x.index,l:l,d:''})});me.tr={a:a,s:s};me.got=all.length>0}
+ [].forEach.call(cur,function(x){if(x.type==='AUDIO'&&me.au<0)me.au=x.index;if(x.type==='VIDEO'){var w=+xi(x.extra_info,'Width'),h=+xi(x.extra_info,'Height');if(w&&h)me.res=[w,h,codec(xi(x.extra_info,'fourCC'))]}});
  showRes();
- if(!me.pref){me.pref=1;var al=ls('alang'),sl=ls('slang'),f=al&&a.filter(function(t){return t.l===al})[0],g=sl&&s.filter(function(t){return t.l===sl})[0];if(f&&f.x!==me.au)setAudio(f.x,true);setSub(g?g.x:-1,true)}
- if(!me.res&&n<8)setTimeout(function(){readTracks(me,n+1)},1500)}
+ /* druga sesja tylko, gdy konto pozwala na wiecej niz jedno polaczenie; inaczej nastepnym razem czytamy naglowek przed startem */
+ if(!me.live&&me.got&&noLang(me)&&me.hdr===undefined){if(+D.con>1){me.hdr=null;probe(url(me.i,me.ep,me.ext),8000).then(function(h){me.hdr=h;trkDone(me)})}else{if(ls('hdr')!==0)ls('hdr',1);trkDone(me)}}else trkDone(me);
+ if((!me.res||!me.got)&&n<8)setTimeout(function(){readTracks(me,n+1)},1500)}
 function trk(l,x){return l.filter(function(t){return t.x===x})[0]}
 function setAudio(x,auto){var me=P;if(!me)return;var t=trk(me.tr.a,x);if(!auto&&t)ls('alang',t.l||null);
  if(!D.demo){if(!me.on){me.wau=x;me.au=x;return}try{webapis.avplay.setSelectTrack('AUDIO',x)}catch(e){if(!auto)toast('Telewizor nie przełączył tej ścieżki');return}}
@@ -372,7 +405,7 @@ function setSub(x,auto){var me=P;if(!me)return;var t=trk(me.tr.s,x);if(!auto)ls(
  me.su=x;if(D.demo&&x>=0)subtitle(4000,'Tak będą wyglądać napisy.\nDruga linijka tekstu.','0');if(!auto)toast(t?'Napisy: '+t.n:'Napisy wyłączone')}
 function clearSub(){clearTimeout(subtitle.t);var s=$('#sub');if(s)s.textContent=''}
 function subtitle(d,t,ty){var s=$('#sub');if(!s||!P||P.su<0)return;if(String(ty)==='1'){if(!P.img){P.img=1;toast('Te napisy są obrazkowe i telewizor ich nie pokaże. Wybierz inne.')}return}
- clearTimeout(subtitle.t);s.innerHTML='';t=String(t||'').replace(/<br\s*\/?>|\\N/gi,'\n').replace(/<[^>]+>|\{\\[^}]*\}/g,'').trim();if(!t)return;var e=document.createElement('span'),x=document.createElement('textarea');x.innerHTML=t;e.textContent=x.value;s.appendChild(e);subtitle.t=setTimeout(clearSub,Math.min(15000,Math.max(800,+d||4000)))}
+ clearTimeout(subtitle.t);s.innerHTML='';t=String(t||'').replace(/<br\s*\/?>|\\N/gi,'\n').replace(/<[^>]+>|\{\\[^}]*\}/g,'').trim();if(!t)return;var e=document.createElement('span'),x=document.createElement('textarea');x.innerHTML=t;sniffSub(x.value);e.textContent=x.value;s.appendChild(e);subtitle.t=setTimeout(clearSub,Math.min(15000,Math.max(800,+d||4000)))}
 /* ---------- panel w odtwarzaczu ---------- */
 function panel(h,cls){closePanel(true);var e=document.createElement('div');e.id='trk';e.className=cls||'';e.innerHTML=h;panel.b=document.activeElement;$('#pl').appendChild(e);clearTimeout(osd.t);foc($('.on',e)||$('.f',e));var o=$('.on',e);if(o)o.scrollIntoView({block:'center'})}
 function closePanel(q){var e=$('#trk');if(!e)return false;e.remove();if(!q){foc(panel.b&&document.contains(panel.b)?panel.b:$('[data-p=toggle]'));osd()}return true}

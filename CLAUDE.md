@@ -48,7 +48,7 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 
 ## Odtwarzacz, EPG, zwiastuny
 - Przewijanie: pasek ma fokus, strzałki lewo/prawo (też trzymane) ustawiają cel w `P.sk`, `seekTo` idzie dopiero po puszczeniu.
-- Dźwięk i napisy: `getTotalTrackInfo`, `setSelectTrack`. Napisy rysujemy sami w `#sub`. Napisów obrazkowych (typ 1) nie pokażemy.
+- Dźwięk i napisy: `getTotalTrackInfo`, `setSelectTrack`. Napisy rysujemy sami w `#sub`. Napisów obrazkowych (typ 1) nie pokażemy. Gdy TV nie podaje języka, bierzemy go z nagłówka MKV (`probe`, `mkvTracks`), a w ostateczności z treści napisów (`sniff`).
 - Obraz: zawsze cały kadr w oryginalnych proporcjach. Adi nie chce ucinania ani rozciągania, nie dodawaj powiększania. Pliki 3840×2160 miewają pasy nagrane na stałe. Nie da się tego wykryć z danych serwera, a ręcznego oznaczania Adi nie chce.
 - EPG: `get_short_epg` tylko dla widocznych kanałów, najwyżej 2 zapytania naraz.
 - Zwiastun: YouTube nie działa z aplikacji uruchamianej z pliku (błąd 153), dlatego ramka ładuje `zwiastun.html` z GitHub Pages (Settings, Pages, main, root).
