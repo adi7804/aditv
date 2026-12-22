@@ -1,0 +1,42 @@
+# Adi TV: własny odtwarzacz IPTV na telewizor Samsung (Tizen)
+
+Właściciel: Adi. Pisz po polsku, krótko, krok po kroku.
+
+## Co to jest
+Aplikacja webowa Tizen (HTML, CSS, JS bez frameworków). Logowanie Xtream Codes, odtwarzanie przez AVPlay.
+Dane serwera, login i hasło Adi wpisuje sam na telewizorze. Nigdy nie zapisuj ich w plikach i nie proś o nie na czacie.
+
+## Pliki
+- `app/config.xml`: ustawienia aplikacji (wersja, uprawnienia, `touch.device.support` włącza dotyk)
+- `app/style.css`: wygląd, kolory na górze w `:root`
+- `app/app.js`: cała logika: serwer, ekrany, odtwarzacz, dotyk, pilot
+- `app/demo.js`, `app/demo-art.js`: zmyślone tytuły i okładki trybu demo
+- `narzedzia/zbuduj.py`: buduje `AdiTV.wgt` i `podglad.html`
+- `narzedzia/art.py`: rysuje okładki demo (potrzebne czcionki z Linuksa, zwykle niepotrzebny)
+
+## Wygląd
+Filmowy, w stylu serwisu VOD: czarne tło, białe napisy, jeden czerwony akcent, duży baner, rzędy okładek. Nie bajkowo.
+Zakładki: Start, Kanały, Filmy, Seriale, Nowo dodane, Nowości, Ulubione. Przycisk Aktualizuj odświeża listę.
+Wszystko musi działać na dotyk i na pilot, także przy ekranie w pionie.
+
+## Aktualizacje przez GitHub
+Źródłem jest repozytorium `adi7804/aditv`, gałąź `main`. Jest publiczne: żadnych loginów, haseł, kluczy ani adresów serwera.
+Telewizor pobiera `tv/aktualizacja.json` z `main` przy starcie i po Aktualizuj. Zmiana na `main` trafia więc od razu na TV.
+- `app/start.js`: starter. Sprawdza wersję, zapisuje nową, wraca do poprzedniej, gdy nowa nie wstanie.
+- `app/wersja.js` i `tv/aktualizacja.json`: tworzy je `zbuduj.py`, nie edytuj ręcznie.
+- `AdiTV.wgt` i `podglad.html` nie są w repozytorium, buduje je `zbuduj.py`.
+
+## Po każdej zmianie
+1. Podnieś `version` w `app/config.xml` (np. 1.1.0 na 1.1.1). Bez tego telewizor nie pobierze zmiany.
+2. Nie zmieniaj identyfikatora `AdiTvPlay1`, inaczej TV potraktuje ją jak nową aplikację.
+3. Uruchom `python narzedzia/zbuduj.py`.
+4. Pokaż Adiemu `podglad.html`. Po jego zgodzie wyślij zmianę na `main`.
+5. Ponowna instalacja przez Apps2Samsung jest potrzebna tylko po zmianie `config.xml` (poza wersją), ikony, `index.html` w `<head>`, `demo-art.js` lub `start.js`. Przy zmianie `start.js`, bez której nowy kod nie zadziała, podnieś też `SHELL`.
+
+## Top 10
+Dwa rzędy na Starcie: filmy i seriale. Ranking tygodnia z TMDB (trending/week), pokazujemy tylko tytuły, które są w IPTV Adiego.
+Klucz API TMDB Adi wpisuje sam na telewizorze (Ustawienia, Włącz Top 10). Nigdy nie zapisuj go w plikach.
+Filmweb nie ma oficjalnego API, dlatego nie jest źródłem.
+
+## Stan (22.12.2026)
+Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Na telewizorze trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu, Top 10 i autoaktualizację.
