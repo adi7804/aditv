@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Zwiastun</title>
+<style>html,body,#p{margin:0;width:100%;height:100%;background:#000;overflow:hidden;border:0}</style></head><body><div id="p"></div>
+<script>
+/* Strona z odtwarzaczem YouTube dla Adi TV. Aplikacja na TV dziala z pliku i sama nie moze pokazac YouTube (blad 153). */
+var id=(location.search.match(/[?&]v=([\w-]{11})(?:&|$)/)||[])[1],pl;
+function say(s){if(parent!==window)parent.postMessage({aditv:1,s:s},'*')}
+function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{width:'100%',height:'100%',videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,hl:'pl',origin:location.origin},events:{onReady:function(){say('ready');pl.playVideo()},onError:function(){say('err')},onStateChange:function(e){if(e.data===0)say('end');else if(e.data===1)say('play');else if(e.data===2)say('pause')}}})}
+addEventListener('message',function(e){if(e.source!==parent||!e.data||e.data.aditv!==1||!pl||!pl.playVideo)return;if(e.data.c==='play')pl.playVideo();if(e.data.c==='pause')pl.pauseVideo()});
+if(id){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){say('err')};document.head.appendChild(s)}else say('err');
+</script></body></html>

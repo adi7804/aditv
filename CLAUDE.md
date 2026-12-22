@@ -46,5 +46,16 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Nie zmieniaj identyfikatorów `GryDzieci1` i `Zwierzaki1` ani kluczy `zabawy`, `praca*`, `zwierzatka` w localStorage: tam są zapisy dzieci. Nowy kod musi czytać stare zapisy.
 - Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
 
+## Odtwarzacz, EPG, zwiastuny
+- Przewijanie: pasek ma fokus, strzałki lewo/prawo (też trzymane) ustawiają cel w `P.sk`, `seekTo` idzie dopiero po puszczeniu.
+- Dźwięk i napisy: `getTotalTrackInfo`, `setSelectTrack`. Napisy rysujemy sami w `#sub`. Napisów obrazkowych (typ 1) nie pokażemy.
+- Obraz: `setVideoRoi` (przycięcie) jest wg dokumentacji tylko dla ekranów B2B, więc na zwykłym TV zostaje rozciągnięcie.
+- EPG: `get_short_epg` tylko dla widocznych kanałów, najwyżej 2 zapytania naraz.
+- Zwiastun: YouTube nie działa z aplikacji uruchamianej z pliku (błąd 153), dlatego ramka ładuje `zwiastun.html` z GitHub Pages (Settings, Pages, main, root).
+
+## Sport i przypomnienia
+- Wydarzenia bierzemy z EPG kanałów sportowych (polskich, jeśli są), rozpoznaje je lista wyrażeń `DY` i `NOEV`. Flashscore zabrania kopiowania danych, nie używaj go.
+- Przypomnienia: `aditv.rem`, sprawdzane co 10 s, tylko gdy aplikacja działa. Okno `#rem` jest nad wszystkim, także nad odtwarzaczem.
+
 ## Stan (22.12.2026)
-Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
+Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
