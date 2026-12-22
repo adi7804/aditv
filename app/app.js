@@ -326,7 +326,7 @@ function url(i,ep,ext){var a=acc,b='/'+encodeURIComponent(a.user)+'/'+encodeURIC
 function pbtn(p,h,cls){return '<button class="btn f'+(cls||'')+'" data-p="'+p+'">'+h+'</button>'}
 function play(i,S,at){var prev=P?P.prev:document.activeElement;stop(true);
  var ep=S&&S.l[S.n],live=i.t==='live';P={i:i,S:S,ep:ep,live:live,at:at||0,t:0,d:0,on:true,prev:prev,pk:live?null:ep?'ep:'+ep.id:key(i),ext:'ts',id:Math.random(),tr:{a:[],s:[]},au:-1,su:-1};var me=P;
- $('#player').innerHTML=(D.demo?'<div id="fake"></div>':TV?'<object id="av" type="application/avplayer"></object>':'<video id="vid" playsinline></video>')+'<div id="pl"><div id="msg">Wczytuję…</div><button class="ic f x" data-p="close">'+ic('back')+'Wróć</button><div class="g"><h2></h2><p class="epg"></p><p class="res"></p>'+(live?'<div class="bar lv"><span class="bt"><i></i></span></div>':'<div class="bar f" tabindex="0" role="slider" aria-label="Przewijanie"><span class="bt"><i></i></span><b class="skb" hidden></b></div><div class="tm"><span>0:00</span><span></span></div>')+'<div class="act">'+pbtn('toggle','',' p')+(live?(lastCh()?pbtn('last',ic('back')+'<span class="lc">'+esc(lastCh().n)+'</span>'):'')+pbtn('prev',ic('up')+'Kanał')+pbtn('next',ic('dn')+'Kanał')+pbtn('guide','Program'):pbtn('rw',ic('rw')+'10 s')+pbtn('ff','30 s'+ic('ff'))+(S&&S.n<S.l.length-1?pbtn('next','Następny odcinek'):''))+pbtn('tracks','Dźwięk i napisy')+pbtn('sleep',slpTxt())+pbtn('fit',fit?'Obraz: cały ekran':'Obraz: oryginalny')+'<button class="btn f'+(isFav(key(i))?' on':'')+'" data-fav="'+esc(key(i))+'">'+ic('star')+'Ulubione</button></div></div></div><div id="sub"></div>';
+ $('#player').innerHTML=(D.demo?'<div id="fake"></div>':TV?'<object id="av" type="application/avplayer"></object>':'<video id="vid" playsinline></video>')+'<div id="pl"><div id="msg">Wczytuję…</div><button class="ic f x" data-p="close">'+ic('back')+'Wróć</button><div class="g"><h2></h2><p class="epg"></p><p class="res"></p>'+(live?'<div class="bar lv"><span class="bt"><i></i></span></div>':'<div class="bar f" tabindex="0" role="slider" aria-label="Przewijanie"><span class="bt"><i></i></span><b class="skb" hidden></b></div><div class="tm"><span>0:00</span><span></span></div>')+'<div class="act">'+pbtn('toggle','',' p')+(live?(lastCh()?pbtn('last',ic('back')+'<span class="lc">'+esc(lastCh().n)+'</span>'):'')+pbtn('prev',ic('up')+'Kanał')+pbtn('next',ic('dn')+'Kanał')+pbtn('guide','Program'):pbtn('rw',ic('rw')+'10 s')+pbtn('ff','30 s'+ic('ff'))+(S&&S.n<S.l.length-1?pbtn('next','Następny odcinek'):''))+pbtn('tracks','Dźwięk i napisy')+pbtn('sleep',slpTxt())+pbtn('fit',fitTxt())+'<button class="btn f'+(isFav(key(i))?' on':'')+'" data-fav="'+esc(key(i))+'">'+ic('star')+'Ulubione</button></div></div></div><div id="sub"></div>';
  $('#pl h2').textContent=title(i);if(ep)$('#pl .epg').textContent=ep.t;
  $$('#layers .layer').forEach(function(l){l.classList.add('under')});document.body.classList.add('play');btn();pfoc();osd();dragBar();
  if(live){epgLive(me);rchWatch(me)}
@@ -343,15 +343,17 @@ function startAV(me){var A=webapis.avplay;try{A.close()}catch(e){}
    function go(){if(P!==me)return;try{A.play()}catch(e){return fail(me)}setTimeout(function(){readTracks(me,0)},700)}
    if(me.at>0)A.seekTo(Math.floor(me.at*1000),go,go);else go()},function(){fail(me)})}catch(e){fail(me)}}
 /* ---------- obraz: proporcje i rozdzielczosc ---------- */
-function rect(){if(!TV)return;var A=webapis.avplay,k=1920/document.documentElement.clientWidth,h=Math.round(innerHeight*k),how='';
- try{A.setDisplayRect(0,0,1920,h)}catch(e){}
- var r=P&&P.res,a=r?r[0]/r[1]:0,s=1920/h;
- if(!fit){try{A.setVideoRoi(0,0,1,1)}catch(e){}try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX')}catch(e){}return how}
- try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');how='stretch'}catch(e){}
- if(a>s*1.02)try{var w=s/a;A.setVideoRoi((1-w)/2,0,w,1);how='crop'}catch(e){}
- return how}
-function toggleFit(){fit=!fit;var h=rect(),v=$('#vid');if(v){v.style.objectFit=fit?'cover':'';h='crop'}var b=$('[data-p=fit]');if(b)b.textContent=fit?'Obraz: cały ekran':'Obraz: oryginalny';
- var r=P.res,a=r?r[0]/r[1]:0;toast(!fit?'Obraz w oryginalnych proporcjach':D.demo?'Na telewizorze film wypełni cały ekran':a&&a<1.8&&a>1.75?'Ten plik ma proporcje 16:9. Jeśli widać pasy, są częścią filmu':h==='crop'?'Cały ekran: boki filmu są przycięte':'Cały ekran: obraz jest rozciągnięty w pionie')}
+/* powiekszenie: 1) wycinek obrazu (wg dokumentacji tylko ekrany B2B, ale probujemy), 2) obraz wiekszy niz ekran, 3) rozciagniecie.
+   Plik 16:9 ma pasy nagrane na stale, wiec przyjmujemy typowy film 2,39:1 */
+function rect(){if(!TV)return '';var A=webapis.avplay,k=1920/document.documentElement.clientWidth,h=Math.round(innerHeight*k),s=1920/h,r=P&&P.res,a=r&&r[1]?r[0]/r[1]:0,wide=a>s*1.02,tall=a&&a<s*.98,z=wide?a/s:tall?s/a:2.39/s;
+ function norm(m){try{A.setVideoRoi(0,0,1,1)}catch(e){}try{A.setDisplayRect(0,0,1920,h)}catch(e){}try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_'+m)}catch(e){}}
+ norm('LETTER_BOX');if(!fit||!a||z<1.02)return '';
+ var w=1/z;try{A.setVideoRoi(tall?0:(1-w)/2,wide?0:(1-w)/2,tall?1:w,wide?1:w);try{A.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN')}catch(e){}return 'roi'}catch(e){}
+ try{A.setDisplayRect(-Math.round(960*(z-1)),-Math.round(h/2*(z-1)),Math.round(1920*z),Math.round(h*z));return 'rect'}catch(e){}
+ if(wide){norm('FULL_SCREEN');return 'stretch'}norm('LETTER_BOX');return 'no'}
+function fitTxt(){return fit?'Obraz: powiększony':'Obraz: oryginalny'}
+function toggleFit(){fit=!fit;var h=rect(),v=$('#vid');if(v){v.style.objectFit=fit?'cover':'';h='roi'}if(D.demo)h='roi';if(h==='no')fit=false;var b=$('[data-p=fit]');if(b)b.textContent=fitTxt();
+ toast(h==='no'?'Ten telewizor nie pozwala powiększyć obrazu. Pasy są nagrane w pliku filmu.':!fit?'Obraz w oryginalnych proporcjach':h==='stretch'?'Obraz rozciągnięty w pionie (sposób 3)':'Obraz powiększony, brzegi są przycięte'+(D.demo?'':h==='roi'?' (sposób 1)':' (sposób 2)'))}
 function resName(w,h){return w>=3200||h>=1800?'4K':w>=2300||h>=1300?'2K':w>=1700||h>=1000?'Full HD':w>=1200||h>=700?'HD':'SD'}
 function resText(r){return r&&r[0]?resName(r[0],r[1])+' · '+r[0]+'×'+r[1]+(r[2]?' · '+r[2]:''):''}
 function codec(c){c=String(c||'').toUpperCase();return /HEVC|H265|HVC1|HEV1/.test(c)?'HEVC':/H264|AVC/.test(c)?'H.264':/AV01|AV1/.test(c)?'AV1':c.slice(0,8)}

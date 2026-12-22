@@ -49,7 +49,7 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 ## Odtwarzacz, EPG, zwiastuny
 - Przewijanie: pasek ma fokus, strzałki lewo/prawo (też trzymane) ustawiają cel w `P.sk`, `seekTo` idzie dopiero po puszczeniu.
 - Dźwięk i napisy: `getTotalTrackInfo`, `setSelectTrack`. Napisy rysujemy sami w `#sub`. Napisów obrazkowych (typ 1) nie pokażemy.
-- Obraz: `setVideoRoi` (przycięcie) jest wg dokumentacji tylko dla ekranów B2B, więc na zwykłym TV zostaje rozciągnięcie.
+- Obraz: `rect()` próbuje kolejno wycinka (`setVideoRoi`, sposób 1), obrazu większego niż ekran (sposób 2) i rozciągnięcia (sposób 3). Numer widać w komunikacie. Pliki 3840×2160 miewają pasy nagrane na stałe.
 - EPG: `get_short_epg` tylko dla widocznych kanałów, najwyżej 2 zapytania naraz.
 - Zwiastun: YouTube nie działa z aplikacji uruchamianej z pliku (błąd 153), dlatego ramka ładuje `zwiastun.html` z GitHub Pages (Settings, Pages, main, root).
 
