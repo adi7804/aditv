@@ -132,7 +132,11 @@ body.play #toast{bottom:auto;top:3rem}
 .ok{position:absolute;right:.6rem;bottom:.6rem;z-index:1;background:var(--ink);color:var(--bg);border-radius:50%;padding:.3rem}.ok svg{width:1.4rem;height:1.4rem;stroke-width:3}
 .go{display:contents}.btn[data-sn].on svg{fill:none}
 .ep .bt{margin-top:.6rem;height:.35rem}.ep.sn{color:var(--dim)}.ep.sn b svg{width:1.8rem}.sall{margin-top:1.4rem}
-.cast{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.4rem;max-width:80rem}.cast span{color:var(--dim);font-weight:650;margin-right:.4rem}
+.tk{margin-top:1.8rem;display:grid;gap:.6rem;max-width:88rem}.tk p,.tk span{color:var(--dim);font-size:1.25rem}.tk p .chip{padding:.4rem 1rem;color:var(--ink);margin-left:.6rem}
+.tr1{display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:center}.tr1>b{color:var(--dim);font-weight:650}.tl{display:flex;gap:.7rem;align-items:center;overflow-x:auto;padding:.4rem;scrollbar-width:none}.tl::-webkit-scrollbar{display:none}.tl small{font-size:1.1rem;opacity:.7;margin-left:.7rem}
+.cst{position:relative}.ac{width:12rem;flex:none;text-align:center;border-radius:.5rem;padding:.6rem .4rem}.fc{display:grid;place-items:center;width:9.6rem;height:9.6rem;margin:0 auto .8rem;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a3a43,#1b1b1f)}.fc img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}.fc span{font-size:3rem;font-weight:800;color:#c9c9d0}
+.ac b{display:block;font-weight:650;line-height:1.25}.ac small{display:block;color:var(--dim);font-size:1.15rem;margin-top:.2rem}
+.wh{display:flex;align-items:center;gap:2.4rem;padding:3rem 4rem 1rem}.wh .fc{width:13rem;height:13rem;margin:0;flex:none}.wh h1{font-size:3rem}.wh .sub{padding:0;margin:.6rem 0 0}
 .who .pg{padding-top:3rem}.who .grid{padding-bottom:2rem}
 #sub.z0 span{font-size:2.3rem}#sub.z2 span{font-size:3.6rem}#sub.z3 span{font-size:4.5rem}#sub.ye span{color:#ffe04a}#sub.nb span{background:none;text-shadow:0 0 .4rem #000,0 .15rem .3rem #000,0 0 .15rem #000}
 #trk.lkp{width:min(66rem,calc(100vw - 4.8rem));gap:1.2rem;bottom:auto;top:3rem}.lk{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.lk b{width:11rem;color:var(--dim)}.lk .chip{background:var(--up2)}.lk .chip.on{background:var(--ink)}.ov{min-width:6rem;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}
