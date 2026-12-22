@@ -63,6 +63,9 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Nowe odcinki: `epCheck` pyta serwer o ulubione i zaczęte seriale (najwyżej 40, co 6 godzin, nie w trakcie oglądania). Otwarcie serialu kasuje znaczek.
 - Wyłącznik (`slp`) zatrzymuje odtwarzanie, telewizora nie wyłącza.
 
+## Cały ekran
+Oznaczenie `fs` (klucz konkretnej wersji) ustawia Adi przyciskiem w odtwarzaczu: daje znaczek na okładce i filtr „Cały ekran”. Nie da się tego wykryć z danych: pliki 3840×2160 są i z pasami, i bez.
+
 ## Ostatnie kanały i podobne tytuły
 - `rch`: ostatnio oglądane kanały (po 8 s oglądania). Przycisk w odtwarzaczu i strzałka w lewo przy ukrytym pasku wracają na poprzedni kanał.
 - Podobne: `recommendations` z TMDB, tylko tytuły z biblioteki. Bez klucza albo przy mniej niż 4 trafieniach: ta sama kategoria.

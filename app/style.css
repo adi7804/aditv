@@ -129,6 +129,8 @@ body.play #toast{bottom:auto;top:3rem}
 .sp h3{font-size:1.5rem;margin-top:1.8rem}.sp .ds,.sp .sm,#rem .sm{color:var(--dim)}.sp h2,#rem h2{font-size:2.4rem;margin:.6rem 0}.sp h3+.act{margin-top:.8rem}
 #rem{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.6)}#rem>div{background:var(--up);border-radius:.6rem;padding:3rem 3.4rem;width:min(60rem,92vw);border-top:.4rem solid var(--red);box-shadow:0 1rem 6rem #000}#rem p{font-size:1.6rem}
 .sim{position:relative;padding-bottom:3rem}.lc{max-width:15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs{position:absolute;right:.6rem;bottom:.6rem;z-index:2;background:rgba(0,0,0,.82);border-radius:.35rem;padding:.35rem}.fs svg{width:1.5rem;height:1.5rem}.fst{display:inline-flex;align-items:center;gap:.5rem}.fst svg{width:1.5rem;height:1.5rem}
+.btn.on[data-p=full] svg{fill:none}
 .tr{background:#000;display:flex;flex-direction:column}.th2{display:flex;align-items:center;gap:1rem;padding:1rem 4rem;flex:none}.th2 h2{font-size:1.8rem;margin-left:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tv{position:relative;flex:1;display:grid;place-items:center}.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.tv p{font-size:1.8rem;color:var(--dim);text-align:center;padding:2rem}
 .tm{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
