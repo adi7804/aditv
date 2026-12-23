@@ -1,0 +1,33 @@
+/* Poprawki tylko dla iPhone'a i iPada. Reszta wygladu: app/style.css */
+html.ip{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);background:#0d0d0f;-webkit-text-size-adjust:100%}
+.ip body{position:fixed;inset:0;height:auto;-webkit-touch-callout:none}
+.ip .f:focus{outline:none}.ip .f:focus-visible{outline:.2rem solid var(--ink);outline-offset:.2rem}
+.ip .card:focus,.ip .card:hover{transform:none}
+.ip #off,.ip .tk,.ip [data-p=tracks]{display:none}
+.ip input{font-size:max(16px,1.6rem)}
+.ip #view,.ip .layer{overscroll-behavior:contain}
+.ip #top{height:calc(6rem + var(--st));padding-top:var(--st)}
+.ip #view:not(.home){padding-top:calc(7.6rem + var(--st))}.ip #view{padding-bottom:calc(5rem + var(--sb))}
+.ip #gup{bottom:calc(2.4rem + var(--sb))}
+.ip #toast{bottom:calc(3rem + var(--sb));width:max-content}.ip body.play #toast{bottom:auto;top:calc(2rem + var(--st))}
+.ip .x{top:calc(1.6rem + var(--st))}
+.ip .log{padding-top:calc(4rem + var(--st))}.ip .gdl{padding-top:calc(2rem + var(--st))}.ip .who{padding-top:var(--st)}.ip .tr{padding:var(--st) 0 var(--sb)}
+.ip #pl .g{padding-left:calc(2.4rem + var(--sl));padding-right:calc(2.4rem + var(--sr));padding-bottom:calc(2rem + var(--sb))}
+.ip #pl .act{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ip #pl .act::-webkit-scrollbar{display:none}.ip #pl .act .btn{flex:none}
+#vlc{position:fixed;inset:0;z-index:24;display:grid;place-items:center;background:var(--bg);padding:calc(2rem + var(--st)) calc(2.4rem + var(--sr)) calc(2rem + var(--sb)) calc(2.4rem + var(--sl));overflow-y:auto}
+#vlc>div{display:grid;gap:1.2rem;width:100%;max-width:44rem}#vlc h2{font-size:3rem;overflow-wrap:anywhere}#vlc p{color:var(--dim)}#vlc .ds{color:var(--ink);font-weight:650}#vlc .ds:empty{display:none}#vlc .btn{justify-content:center;padding:1.2rem 2rem}#vlc a{color:var(--ink)}#vlc .vl{text-align:center;margin-top:.6rem}
+@media(max-aspect-ratio:1/1){
+.ip #top{height:calc(11rem + var(--st))}.ip #view:not(.home){padding-top:calc(12rem + var(--st))}
+.ip .hero{height:calc(56rem + var(--st))}.ip .hero .po{top:calc(12rem + var(--st))}
+.ip .x{right:2.4rem}}
+@media(max-width:700px){.ip .hero{height:calc(48rem + var(--st))}.ip .hero .po{height:20rem;right:2.4rem;top:calc(11.5rem + var(--st))}}
+/* telefon w poziomie */
+@media(orientation:landscape) and (max-height:500px){
+html.ip{font-size:calc(100vw/84)}
+.ip #top{padding-left:calc(2.4rem + var(--sl));padding-right:calc(2.4rem + var(--sr))}.ip #view:not(.home) .pg{padding-left:var(--sl);padding-right:var(--sr)}
+.ip .hero{height:36rem;margin-bottom:-3rem}.ip .hero .tx{bottom:5rem;left:calc(2rem + var(--sl))}.ip .hero .po{height:20rem;top:7rem}.ip .hero h1{font-size:3.6rem}.ip .hero p{-webkit-line-clamp:2}.ip .dots{bottom:4rem}
+.ip .det .in{padding:7rem calc(4rem + var(--sr)) 4rem calc(4rem + var(--sl));grid-template-columns:18rem 1fr;gap:3rem}
+.ip #pl .g{padding-top:5rem;padding-bottom:calc(1rem + var(--sb))}.ip #pl h2{font-size:2.2rem}.ip #pl .act{margin-top:.6rem}
+.ip #pl .x{right:calc(2rem + var(--sr))}
+.ip #trk{right:calc(2rem + var(--sr));bottom:1.6rem;max-height:calc(100vh - 3.2rem);padding:1.8rem;gap:1rem}
+.ip #skip{right:calc(2rem + var(--sr))}.ip #pl:not(.off)~#skip{bottom:20rem}}

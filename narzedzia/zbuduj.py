@@ -16,4 +16,5 @@ with zipfile.ZipFile(R/'AdiTV.wgt','w',zipfile.ZIP_DEFLATED) as z:
         if f.is_file(): z.write(f,f.relative_to(A).as_posix())
 js=''.join('<script>'+r(f)+'</script>' for f in('demo-art.js','demo.js','app.js'))
 w(R/'podglad.html','<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adi TV</title><style>'+r('style.css')+'</style></head><body>'+body+'<script>window.ADITV_PREVIEW=true</script>'+js+'</body></html>')
+import zbuduj_telefon;zbuduj_telefon.zbuduj()
 print('Gotowe: wersja',V)
