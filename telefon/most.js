@@ -9,8 +9,18 @@ var K='aditv.posrednik',DOM='https://aditv.adi7804.workers.dev',$=function(s,r){
 document.documentElement.classList.add('ip');
 function get(){try{return JSON.parse(localStorage.getItem(K))||DOM}catch(e){return DOM}}
 try{localStorage.setItem('aditv.tipb','1')}catch(e){}
-/* strona jest zawsze najnowsza, starter z telewizora jest tu zbedny */
-window.ADITV={v:V,ok:function(){return ''},check:function(){return Promise.resolve({s:'same'})}};
+/* zamiast startera z telewizora: porownuje znaczniki plikow w index.html na serwerze z tymi, ktore dzialaja.
+   Naglowek no-cache odswieza tez pamiec Safari, wiec zwykle przeladowanie wlacza nowa wersje.
+   Ta sama wersja najwyzej raz na minute, zeby strona nie przeladowywala sie w kolko. */
+var U=location.href.replace(/[?#].*$/,''),T0=Date.now();
+function znaki(h){return (h.match(/(src|href)="[^"]+\?[0-9a-f]{8}"/g)||[]).join()}
+function check(){T0=Date.now();return new Promise(function(ok){var x=new XMLHttpRequest();xo.call(x,'GET',U,true);x.setRequestHeader('Cache-Control','no-cache');x.timeout=15000;x.onerror=x.ontimeout=function(){ok({s:'err'})};
+ x.onload=function(){var n=znaki(x.responseText),m=x.responseText.match(/data-w="([^"]+)"/),k='aditv.nowa',l=[];if(x.status!==200||!n||!m||n===znaki(document.documentElement.outerHTML))return ok({s:'same'});
+  try{l=JSON.parse(sessionStorage.getItem(k))||[]}catch(e){}if(l[0]===n&&Date.now()-l[1]<6e4)return ok({s:'same'});try{sessionStorage.setItem(k,JSON.stringify([n,Date.now()]))}catch(e){}ok({s:'new',v:m[1]})};xs.call(x)})}
+window.ADITV={v:V,ok:function(){return ''},check:check};
+/* powrot do aplikacji po dluzszej przerwie, gdy nic nie jest otwarte */
+document.addEventListener('visibilitychange',function(){function wolne(){return !document.hidden&&!$('#player').children.length&&!$('#layers').children.length}
+ if(wolne()&&Date.now()-T0>18e5)check().then(function(r){if(r.s==='new'&&wolne())location.reload()})});
 /* ---------- listy przez posrednika ---------- */
 var X=XMLHttpRequest.prototype,xo=X.open,xs=X.send;
 X.open=function(m,u){var q=String(u).match(/\/player_api\.php\?(.*)$/);this._q=q?q[1]:null;return q?xo.call(this,'POST',get()||'brak-posrednika',true):xo.call(this,m,u,true)};
