@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Adi TV: próba serwera</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d0d0f;color:#fff;font:17px/1.5 system-ui,sans-serif;padding:max(28px,env(safe-area-inset-top)) 20px 40px}main{max-width:560px;margin:auto}h1{font-size:30px;line-height:1.15;margin:0 0 12px}p{color:#b9b9c2;margin:0 0 18px}label{font-weight:700;display:block;margin-bottom:8px}input{width:100%;font:inherit;padding:14px 16px;border-radius:8px;border:2px solid #2b2b31;background:#1c1c20;color:#fff}input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}button{margin-top:16px;width:100%;font:inherit;font-weight:700;padding:15px;border:0;border-radius:8px;background:#fff;color:#0d0d0f}button:disabled{opacity:.5}#w{margin-top:24px;padding:20px;border-radius:8px;background:#1c1c20}#w h2{margin:0 0 6px;font-size:22px}#w p{margin:0}#w ul{margin:14px 0 0;padding-left:20px;color:#b9b9c2}[hidden]{display:none}</style></head><body><main>
+<h1>Próba serwera IPTV</h1><p>Sprawdza, czy Adi TV może działać na iPhonie jako strona. Wpisz tylko adres, bez loginu i hasła. Adres nie jest zapisywany, strona łączy się tylko z Twoim serwerem.</p>
+<form><label for="a">Adres serwera</label><input id="a" inputmode="url" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="http://adres-serwera:port"><button>Sprawdź</button></form>
+<div id="w" role="status" hidden><h2></h2><p></p><ul></ul></div></main>
+<script>
+'use strict';
+(function(){
+var $=function(s){return document.querySelector(s)};
+function show(h,p,l){$('#w').hidden=false;$('#w h2').textContent=h;$('#w p').textContent=p;$('#w ul').innerHTML='';(l||[]).forEach(function(t){var e=document.createElement('li');e.textContent=t;$('#w ul').appendChild(e)})}
+function get(u,mode){var c=new AbortController(),t=setTimeout(function(){c.abort()},12000);
+ return fetch(u,{mode:mode,credentials:'omit',cache:'no-store',signal:c.signal}).then(function(){c.abort();return true},function(){return false}).then(function(r){clearTimeout(t);return r})}
+/* 2 = mozna czytac, 1 = szyfrowanie jest, ale serwer nie wpuszcza stron, 0 = brak polaczenia szyfrowanego */
+function test(host,port){var u='https://'+host+':'+port+'/player_api.php';return get(u,'cors').then(function(ok){return ok?2:get(u,'no-cors').then(function(o){return o?1:0})})}
+$('form').onsubmit=function(e){e.preventDefault();var v=$('#a').value.trim(),u;if(!v)return;
+ try{u=new URL(/^https?:\/\//i.test(v)?v:'http://'+v)}catch(x){return show('Adres jest niepoprawny','Wpisz go tak jak na telewizorze.')}
+ $('#a').value=u.protocol+'//'+u.host;/* usuwa login i haslo, gdyby ktos wkleil caly link */
+ var ports=[u.port||(u.protocol==='https:'?'443':'80'),'443','8443'].filter(function(p,i,l){return p!=='80'&&l.indexOf(p)===i}),b=$('button');b.disabled=true;show('Sprawdzam…','To potrwa do pół minuty.');
+ Promise.all(ports.map(function(p){return test(u.hostname,p)})).then(function(r){b.disabled=false;var m=Math.max.apply(null,r),
+  l=ports.map(function(p,i){return (p===u.port?'Twój port':'Port '+p)+': '+['brak połączenia szyfrowanego','szyfrowanie jest, ale serwer nie wpuszcza stron','działa'][r[i]]});
+  if(m===2)show('Wynik: TAK','Serwer wpuszcza stronę z iPhone\'a.',l);else if(m===1)show('Wynik: CZĘŚCIOWO','Serwer odpowiada, ale nie pozwala stronie odczytać listy.',l);else show('Wynik: NIE','iPhone nie połączy się z tym serwerem ze strony. Sprawdź jeszcze, czy adres jest bez literówki.',l)})};
+})();
+</script></body></html>
