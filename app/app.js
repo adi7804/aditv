@@ -633,7 +633,9 @@ $('#view').addEventListener('scroll',function(){$('#top').classList.toggle('soli
    syn: wspolna mapa {"f|vod:5":[czas zmiany, wartosc albo null po usunieciu]}, wygrywa nowsza zmiana.
    Kazde urzadzenie wysyla calosc i dostaje calosc, wiec zgubiony zapis naprawia sie sam. */
 var synT=0,synB=false,synA=false,synAt=0,synE='';
-function synUrl(){return PREVIEW?'':ls('posrednik')||''}
+/* adres domyslny, ten sam co w telefon/most.js; pusty zapis = wylaczone przez Adiego */
+var POSR='https://aditv.adi7804.workers.dev';
+function synUrl(){if(PREVIEW)return '';var u=ls('posrednik');return u==null?POSR:u}
 function synTabs(){return {f:fav,s:seen,n:sn,c:cont,p:pos}}
 function synScan(M){var T=synTabs(),first=!Object.keys(M).length,n=Date.now(),c={};
  Object.keys(T).forEach(function(t){Object.keys(T[t]).forEach(function(k){var v=T[t][k],z=t+'|'+k,o=M[z];c[z]=1;if(!o)M[z]=[first?+(t==='f'||t==='s'?v:v.ts)||1:n,v];else if(JSON.stringify(o[1])!==JSON.stringify(v))M[z]=[n,v]})});
@@ -653,7 +655,7 @@ function synGo(){clearTimeout(synT);synT=0;if(!acc||!synUrl()||!D||D.demo)return
 function synTxt(){return !synUrl()?'wyłączona':synE?synE:synAt?'działa, ostatnio o '+hm(synAt/1e3):'włączona'}
 function synPanel(){var o=layer('log','<form><h1>Synchronizacja</h1><p>Wspólne ulubione, obejrzane i „Oglądaj dalej” na telewizorze, telefonie i tablecie. Wpisz adres swojego pośrednika z Cloudflare. Na każdym urządzeniu musi być ten sam login IPTV.</p><label>Adres pośrednika<input class="f" name="adr" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="nazwa.workers.dev"></label><p class="err" role="alert"></p><div class="act" style="margin:0"><button class="btn p f" type="submit">Zapisz i sprawdź</button><button class="btn f" type="button" data-close>Wróć</button></div></form>'),f=$('form',o.el),er=$('.err',f);
  f.adr.value=synUrl();foc(f.adr);f.onsubmit=function(e){e.preventDefault();var u=f.adr.value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');
-  if(!u){if(document.documentElement.classList.contains('ip')){er.textContent='Na tym urządzeniu pośrednik jest potrzebny także do list.';return}ls('posrednik',null);closeTop();return toast('Synchronizacja wyłączona')}
+  if(!u){if(document.documentElement.classList.contains('ip')){er.textContent='Na tym urządzeniu pośrednik jest potrzebny także do list.';return}ls('posrednik','');closeTop();return toast('Synchronizacja wyłączona')}
   if(!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u)){er.textContent='Adres jest niepoprawny.';return}
   ls('posrednik','https://'+u);er.textContent='Sprawdzam…';synE='';synGo().then(function(ok){if(!document.contains(f))return;if(!ok){er.textContent=synE||'Spróbuj jeszcze raz za chwilę.';return}closeTop();render(true);toast('Synchronizacja działa. Ulubione: '+Object.keys(fav).length)})}}
 document.addEventListener('visibilitychange',function(){if(P)return;if(document.hidden){if(synT)synGo()}else if(Date.now()-synAt>6e4)synGo()});
