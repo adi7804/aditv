@@ -93,6 +93,7 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 Strona z GitHub Pages dodana do ekranu początkowego: https://adi7804.github.io/aditv/telefon/. Kod wspólny z `app/`, więc zmiana na `main` trafia też na telefon.
 - `telefon/most.js` (przed `app.js`) i `telefon/telefon.css`: jedyne różnice. `telefon/index.html` tworzy `zbuduj.py` albo `zbuduj_telefon.py`, nie edytuj ręcznie. Po każdej zmianie w `app/` lub `telefon/` uruchom budowanie.
 - Listy idą przez pośrednika na Cloudflare Adiego (`telefon/posrednik.js`, sekret `SERWER`), bo serwer nie wpuszcza stron. Obraz leci prosto z serwera.
+- Nowa wersja na telefonie: `check` w `most.js` porównuje znaczniki plików w `index.html` na serwerze z działającymi (przy starcie, po Aktualizuj i po powrocie po 30 min). GitHub Pages i Safari trzymają stronę do 10 minut.
 - Kanały (HLS) i MP4 gra Safari, MKV otwiera VLC (`vlc-x-callback`). VLC nie oddaje miejsca zatrzymania, dlatego jest przycisk Obejrzane.
 - Klucze localStorage i atrybuty `data-*` z `most.js` nie mogą się powtarzać w `app.js` (`aditv.posrednik`, `data-tel`).
 - Natywny szkic z `iphone/` na gałęzi roboczej jest porzucony: bez płatnego konta Apple wygasałby co 7 dni.
