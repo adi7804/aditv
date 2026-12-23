@@ -89,5 +89,13 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Baner: do 6 nowości (`HE`, `hn`), zmienia się po 9 s bez dotykania pilota, ekranu i myszy. Strzałka za ostatnim przyciskiem przechodzi do następnej, palec przesuwa.
 - Program kanału: strzałki w lewo i w prawo zmieniają dzień (`gdSide`), kursor zostaje przy podobnej godzinie.
 
+## iPhone i iPad (`telefon/`)
+Strona z GitHub Pages dodana do ekranu początkowego: https://adi7804.github.io/aditv/telefon/. Kod wspólny z `app/`, więc zmiana na `main` trafia też na telefon.
+- `telefon/most.js` (przed `app.js`) i `telefon/telefon.css`: jedyne różnice. `telefon/index.html` tworzy `zbuduj.py` albo `zbuduj_telefon.py`, nie edytuj ręcznie. Po każdej zmianie w `app/` lub `telefon/` uruchom budowanie.
+- Listy idą przez pośrednika na Cloudflare Adiego (`telefon/posrednik.js`, sekret `SERWER`), bo serwer nie wpuszcza stron. Obraz leci prosto z serwera.
+- Kanały (HLS) i MP4 gra Safari, MKV otwiera VLC (`vlc-x-callback`). VLC nie oddaje miejsca zatrzymania, dlatego jest przycisk Obejrzane.
+- Klucze localStorage i atrybuty `data-*` z `most.js` nie mogą się powtarzać w `app.js` (`aditv.posrednik`, `data-tel`).
+- Natywny szkic z `iphone/` na gałęzi roboczej jest porzucony: bez płatnego konta Apple wygasałby co 7 dni.
+
 ## Stan (22.12.2026)
 Wersja 1.9.0 dodaje filtry, baner ze zwiastunem i zmianę dnia strzałkami. Wersja 1.8.0 dodaje przypomnienia z programu kanału, szybki powrót na górny pasek i lepsze wyszukiwanie obsady seriali. Wersja 1.7.0 dodaje też wcześniejsze programy i archiwum. Wersja 1.7.0 dodaje obejrzane, pomijanie czołówki, wygląd napisów i filmy z aktorem. Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
