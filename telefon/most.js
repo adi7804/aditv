@@ -4,9 +4,10 @@
    2) czego Safari nie odtwarza (MKV), otwiera VLC,
    3) drobne roznice ekranu logowania i odtwarzacza. */
 (function(){
-var K='aditv.posrednik',$=function(s,r){return (r||document).querySelector(s)},V=window.ADITV_WGT||'';
+/* DOM: domyslny posrednik, ten sam co POSR w app/app.js */
+var K='aditv.posrednik',DOM='https://aditv.adi7804.workers.dev',$=function(s,r){return (r||document).querySelector(s)},V=window.ADITV_WGT||'';
 document.documentElement.classList.add('ip');
-function get(){try{return JSON.parse(localStorage.getItem(K))||''}catch(e){return ''}}
+function get(){try{return JSON.parse(localStorage.getItem(K))||DOM}catch(e){return DOM}}
 try{localStorage.setItem('aditv.tipb','1')}catch(e){}
 /* strona jest zawsze najnowsza, starter z telewizora jest tu zbedny */
 window.ADITV={v:V,ok:function(){return ''},check:function(){return Promise.resolve({s:'same'})}};
