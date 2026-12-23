@@ -1,0 +1,33 @@
+name: AdiTV
+options:
+  deploymentTarget: {iOS: "15.0"}
+targets:
+  AdiTV:
+    type: application
+    platform: iOS
+    sources:
+      - path: Zrodlo
+      - path: www
+        type: folder
+        buildPhase: resources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: pl.aditv.iphone
+      SWIFT_VERSION: "5.0"
+      TARGETED_DEVICE_FAMILY: "1,2"
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ENABLE_BITCODE: NO
+      ENABLE_USER_SCRIPT_SANDBOXING: NO
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]: DEBUG
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Adi TV
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIViewControllerBasedStatusBarAppearance: true
+        # serwery IPTV zwykle nie maja szyfrowania
+        NSAppTransportSecurity: {NSAllowsArbitraryLoads: true}
+        NSLocalNetworkUsageDescription: Potrzebne tylko, gdy serwer IPTV jest w Twojej sieci domowej.

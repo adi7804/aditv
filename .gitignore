@@ -1,3 +1,10 @@
 *.wgt
 podglad*.html
 __pycache__/
+iphone/www/
+iphone/Pods/
+iphone/*.xcodeproj/
+iphone/*.xcworkspace/
+iphone/Info.plist
+iphone/Podfile.lock
+*.ipa

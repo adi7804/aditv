@@ -1,0 +1,31 @@
+/* Poprawki tylko dla iPhone'a. Reszta wygladu: app/style.css */
+html.ip{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);background:transparent;-webkit-text-size-adjust:100%}
+.ip body{height:100%;position:fixed;inset:0;-webkit-touch-callout:none}
+.ip .f:focus{outline:none}
+.ip .card:focus,.ip .card:hover{transform:none}
+.ip #off,.ip #av{display:none}
+.ip input{font-size:16px}
+.ip .layer,.ip #view{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ip #top{height:calc(11rem + var(--st));padding-top:var(--st)}
+.ip #view{padding-top:calc(12rem + var(--st));padding-bottom:calc(5rem + var(--sb))}
+.ip #view.home{padding-top:0}
+.ip #gup{bottom:calc(2.4rem + var(--sb))}
+.ip #toast{bottom:calc(3rem + var(--sb));width:max-content}
+.ip .x{top:calc(1.4rem + var(--st));right:2.4rem}
+.ip .log,.ip .gdl,.ip .who .pg{padding-top:calc(4rem + var(--st))}
+.ip .layer{padding-bottom:var(--sb)}
+.ip .tr{padding-top:var(--st)}
+.ip.ip body.play #toast{bottom:auto;top:calc(2rem + var(--st))}
+/* odtwarzacz: telefon w poziomie */
+@media(orientation:landscape){
+html.ip{font-size:calc(100vw/84)}
+.ip #pl .g{padding:7rem calc(2rem + var(--sr)) calc(1.4rem + var(--sb)) calc(2rem + var(--sl))}
+.ip #pl h2{font-size:2.2rem}.ip #pl .res{margin-top:.2rem}
+.ip #pl .act{flex-wrap:nowrap;overflow-x:auto;margin-top:.8rem;scrollbar-width:none}.ip #pl .act::-webkit-scrollbar{display:none}
+.ip #pl .act .btn{flex:none;padding:1rem 1.4rem}
+.ip #pl .x{top:1.4rem;right:calc(2rem + var(--sr))}
+.ip #trk{right:calc(2rem + var(--sr));bottom:1.6rem;max-height:calc(100vh - 3.2rem);padding:1.8rem;gap:1rem}
+.ip #trk .cols{grid-template-columns:1fr 1fr;gap:2rem}
+.ip #skip{right:calc(2rem + var(--sr));bottom:3rem}.ip #pl:not(.off)~#skip{bottom:19rem}
+.ip .bar.f{padding:1.5rem 0}
+}
