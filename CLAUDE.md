@@ -35,6 +35,7 @@ Telewizor pobiera `tv/aktualizacja.json` z `main` przy starcie i po Aktualizuj. 
 
 ## Top 10
 Dwa rzędy na Starcie: filmy i seriale. Ranking tygodnia z TMDB (trending/week), pokazujemy tylko tytuły, które są w IPTV Adiego.
+Kolejność wybiera Adi (`topo`): ocena i rok (domyślnie), rok i ocena albo popularność. Tytuł z mniej niż 20 głosami w TMDB nie wygrywa oceną (`topR`).
 Klucz API TMDB Adi wpisuje sam na telewizorze (Ustawienia, Włącz Top 10). Nigdy nie zapisuj go w plikach.
 Filmweb nie ma oficjalnego API, dlatego nie jest źródłem.
 
@@ -107,5 +108,8 @@ Strona z GitHub Pages dodana do ekranu początkowego: https://adi7804.github.io/
 ## Starsze Tizeny (projektor Freestyle z 2022, Tizen 6.5, Chromium 85)
 - Nie używaj CSS i JS nowszych niż Chromium 85: bez `inset`, `:is`, `:has`, `dvh`, `.at()`. `aspect-ratio` ma zamiennik w `@supports not` na końcu `style.css`, dopisz go przy nowych okładkach.
 
-## Stan (24.12.2026)
-Wersja 1.10.1 poprawia wygląd na projektorze Freestyle 1. gen. Wersja 1.10.0 dodaje synchronizację między telewizorem, iPhone'em i iPadem. Wersja 1.9.0 dodaje filtry, baner ze zwiastunem i zmianę dnia strzałkami. Wersja 1.8.0 dodaje przypomnienia z programu kanału, szybki powrót na górny pasek i lepsze wyszukiwanie obsady seriali. Wersja 1.7.0 dodaje też wcześniejsze programy i archiwum. Wersja 1.7.0 dodaje obejrzane, pomijanie czołówki, wygląd napisów i filmy z aktorem. Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.
+## Ulubione kanały
+- W Kanałach zakładka `*fav` (`catL`), gwiazdka przy każdym kanale (`.fvb`). Kolejność: tak, jak Adi je dodawał. Kanał w górę i w dół (`step`) chodzi po wybranej zakładce.
+
+## Stan (25.12.2026)
+Wersja 1.11.0 dodaje ulubione kanały w Kanałach i kolejność w Top 10. Wersja 1.10.1 poprawia wygląd na projektorze Freestyle 1. gen. Wersja 1.10.0 dodaje synchronizację między telewizorem, iPhone'em i iPadem. Wersja 1.9.0 dodaje filtry, baner ze zwiastunem i zmianę dnia strzałkami. Wersja 1.8.0 dodaje przypomnienia z programu kanału, szybki powrót na górny pasek i lepsze wyszukiwanie obsady seriali. Wersja 1.7.0 dodaje też wcześniejsze programy i archiwum. Wersja 1.7.0 dodaje obejrzane, pomijanie czołówki, wygląd napisów i filmy z aktorem. Wersja 1.6.0 dodaje powrót do poprzedniego kanału i podobne tytuły. Wersja 1.5.0 łączy 1.3.0 (Sport) i 1.4.0 z drugiego czatu: wybór kategorii, jedna okładka na film, znaczek nowych odcinków i wyłącznik czasowy. Wersja 1.3.0 dodaje zakładkę Sport z przypomnieniami, zwiastuny, ścieżki dźwięku, napisy, przewijanie pilotem, EPG i rozdzielczość. Wersja 1.2.0 dodaje przycisk Wyjdź i oceny na miniaturkach (z serwera IPTV). Wersja 1.1.0 dodaje autoaktualizację, 1.0.2 Top 10, 1.0.1 dotyk. Autoaktualizacja potwierdzona na telewizorze. Trzeba jeszcze potwierdzić dotyk, odtwarzanie obrazu i Top 10.

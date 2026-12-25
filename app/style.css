@@ -171,6 +171,7 @@ body.play #toast{bottom:auto;top:3rem}
 .flt>div{max-width:min(96rem,94vw);display:grid;gap:1.6rem;max-height:92vh;overflow-y:auto;scrollbar-width:none}.flt .act{margin-top:.6rem}
 .dots{position:absolute;z-index:2;right:3.4rem;bottom:12.6rem;display:flex}.dots button{padding:1rem .5rem}.dots button:before{content:'';display:block;width:.9rem;height:.9rem;border-radius:1rem;background:rgba(255,255,255,.35)}.dots .on:before{width:2.4rem;background:#fff}
 .hero.in1 .bg,.hero.in1 .tx,.hero.in1 .po{animation:hin .6s ease-out}@keyframes hin{from{opacity:0}}
+.fvb{flex:none;background:var(--up);align-self:stretch;padding:0 1.4rem}.fvb .i{margin:0}.tos h2{margin-bottom:0}.tos{margin-bottom:.6rem}
 @media(max-aspect-ratio:1/1){
 html{font-size:calc(100vw/68)}
 .kat{padding:0 2.4rem}#top{flex-wrap:wrap;height:11rem;align-content:center;padding:0 2.4rem;gap:.2rem .8rem}#logo{flex:1}#tabs{order:9;flex:0 0 100%;padding-left:0}
@@ -179,7 +180,7 @@ html{font-size:calc(100vw/68)}
 section>h2,.pg>h1,.sub,.row,.chips,.grid,.srch{padding-left:2.4rem;padding-right:2.4rem}
 .ev{grid-template-columns:8rem minmax(0,1fr) 15rem;gap:1.4rem}.eb{display:none}.evs,.eh{padding-left:2.4rem;padding-right:2.4rem}.ch{grid-template-columns:8rem 1fr 1.3fr;gap:1.4rem}.prv,.nxt{display:none}.chl{padding:1rem 2.4rem}#trk{right:2.4rem}
 .det .in{grid-template-columns:1fr;padding:24rem 2.4rem 4rem;gap:2.4rem}.det .po{display:none}}
-@media(max-width:700px){html{font-size:calc(100vw/40)}#upd span,#off span{display:none}.ev{grid-template-columns:6rem minmax(0,1fr)}.ec{grid-column:2}.ec img{display:none}.en b,.en small{white-space:normal}.ch{grid-template-columns:6rem 1fr}.now{grid-column:1/-1}#sub span{font-size:1.8rem}#trk .cols{grid-template-columns:1fr;gap:1rem}.hero{height:46rem}.hero h1{font-size:4rem}.card{width:12.4rem}.card.live,.card.cw{width:19rem}.grid{grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}.hero .po{height:18rem;right:2.4rem;top:11.5rem}}
+@media(max-width:700px){.gdb{padding:0 1.1rem}.fvb{padding:0 1rem}.chw{gap:.5rem}html{font-size:calc(100vw/40)}#upd span,#off span{display:none}.ev{grid-template-columns:6rem minmax(0,1fr)}.ec{grid-column:2}.ec img{display:none}.en b,.en small{white-space:normal}.ch{grid-template-columns:6rem 1fr}.now{grid-column:1/-1}#sub span{font-size:1.8rem}#trk .cols{grid-template-columns:1fr;gap:1rem}.hero{height:46rem}.hero h1{font-size:4rem}.card{width:12.4rem}.card.live,.card.cw{width:19rem}.grid{grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}.hero .po{height:18rem;right:2.4rem;top:11.5rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* starsze Tizeny (np. projektor z 2022, Chromium 85) nie znaja aspect-ratio */
 @supports not (aspect-ratio:1/1){
