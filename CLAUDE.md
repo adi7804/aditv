@@ -45,6 +45,9 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - `wspolne/start.js`: starter obu gier. `narzedzia/zbuduj_gry.py`: buduje `aktualizacja.json`, `.wgt` i `podglad-*.html`.
 - Po zmianie: podnieś `version` w `config.xml` tej gry, uruchom `python narzedzia/zbuduj_gry.py`, pokaż podgląd, po zgodzie wyślij na `main`.
 - Nie zmieniaj identyfikatorów `GryDzieci1` i `Zwierzaki1` ani kluczy `zabawy`, `praca*`, `zwierzatka` w localStorage: tam są zapisy dzieci. Nowy kod musi czytać stare zapisy.
+- Zwierzątka 3D w obu grach: Microsoft Fluent Emoji (MIT), głowy w `A3`. W Zwierzątkach ciałko rysuje `draw1`, a `B` trzyma miejsca oczu i ust.
+- Wygląd 3D w Zwierzątkach: `R`, `O`, `E`, `Q` same dodają światło i cień (`gr`), `X` rysuje bryłę z bokiem i górą, `Rf`, `Of`, `Ef`, `Qf` są płaskie. Obrazki (`P3`, `A3`) są raz w `DF`, w scenie tylko `<use>` (`U3`). Nie używaj filtrów SVG, bo telewizor by zwalniał.
+- Głosy w Zwierzątkach (`GL`): pies, kot, świnka i żaba to nagrania CC0 z freesound.org (przez ESC-50), reszta zrobiona komputerowo. Dotyk: `petTap`, trzy szybkie klepnięcia: chichot, głaskanie: `petRub` i `PZ`.
 - Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
 
 ## Odtwarzacz, EPG, zwiastuny
