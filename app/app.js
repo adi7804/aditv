@@ -304,7 +304,7 @@ function sportLoad(){if(SP.run||Date.now()-SP.ts<108e5)return;SP.run=true;var me
   next();next()})}
 function sportProg(){var e=$('#spp');if(e)e.textContent=SP.run?'Sprawdzam program kanałów sportowych: '+SP.n+' z '+(SP.m||'…'):'Z programu TV Twoich kanałów sportowych'}
 /* ikona dyscypliny: w Zimowych, Walkach i Innych dokladniejsza, gdy tytul ja zdradza */
-var SI={zima:[['snow',/snowboard/],['sanki',/saneczk|bobslej|skeleton/],['curling',/curling/],['lyzwy',/lyzwiar|short track/]],walki:[['judo',/judo|karate|taekwondo|zapasy/]],moto:[['zuzel',/moto ?gp|\bmoto ?[23]\b|superbike|motocross/]],inne:[['nfl',/\bnfl\b/],['rugby',/rugby/],['golf',/golf/],['dart',/\bdart/],['snooker',/snooker|bilard/],['badm',/badminton/],['plyw',/plywan/],['zagle',/zeglar|regat/],['wiosla',/wioslar|kajak/],['noga',/futsal/],['bieg',/lekkoatlet|lekka atlet|maraton|triathlon/]]};
+var SI={zima:[['snow',/snowboard/],['sanki',/saneczk|bobslej|skeleton/],['curling',/curling/],['lyzwy',/lyzwiar|short track/]],moto:[['zuzel',/moto ?gp|\bmoto ?[23]\b|superbike|motocross/]],inne:[['nfl',/\bnfl\b/],['rugby',/rugby/],['golf',/golf/],['dart',/\bdart/],['snooker',/snooker|bilard/],['badm',/badminton/],['plyw',/plywan/],['zagle',/zeglar|regat/],['wiosla',/wioslar|kajak/],['noga',/futsal/],['bieg',/lekkoatlet|lekka atlet|maraton|triathlon/]]};
 function sik(y,t){var l=SI[y]||[],s=f2(t);for(var n=0;n<l.length;n++)if(l[n][1].test(s)){y=l[n][0];break}return '<i class="si si-'+y+'" aria-hidden="true"></i>'}
 function yn(y){return DY.filter(function(d){return d[0]===y})[0][1]}
 function chs(e){return e.c.map(function(id){return idx['live:'+id]}).filter(Boolean)}
