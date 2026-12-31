@@ -676,6 +676,10 @@ function appUpdate(){if(!UPD)return;UPD.check().then(function(r){if(r.s==='shell
 function runArgs(){try{var c=tizen.application.getCurrentApplication().getRequestedAppControl().appControl,o=[];for(var i=0;i<c.data.length;i++)o.push(c.data[i].key+'='+[].slice.call(c.data[i].value).join(','));return o.join('; ')}catch(e){return ''}}
 var RA=runArgs();
 function startView(){var c=/ulubione/i.test(RA)&&favs('live').length;tab=c?'live':'home';if(c)cat.live='*fav';render();foc(c&&$('#view [data-k]')||$('#view .f')||$('.tab'))}
+/* aplikacja byla juz wlaczona: telewizor tylko ja pokazuje, wiec polecenie skrotu trzeba odczytac jeszcze raz */
+function runAgain(ev){var n=runArgs(),z=n!==RA;RA=n;if(!ev&&!z||!/ulubione/i.test(n)||!D||RM)return;if(P)stop();while(L.length)closeTop();startView()}
+window.addEventListener('appcontrol',function(){runAgain(true)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)runAgain(false)});
 $('#find').innerHTML=ic('find');$('#upd').innerHTML=ic('upd')+'<span>Aktualizuj</span>';$('#cog').innerHTML=ic('cog');$('#off').innerHTML=ic('off')+'<span>Wyjdź</span>';
 if(PREVIEW){useData(Demo.make());if(!Object.keys(fav).length){fav={'series:41':3,'vod:5':2,'vod:9':1.5,'series:47':1.2,'live:92':1}}if(!Object.keys(cont).length)cont={'vod:14':{ts:4,p:62},'series:42':{ts:3,p:35,e:'Odcinek 4'},'vod:2':{ts:2,p:18},'series:45':{ts:1,p:80,e:'Odcinek 2'}};eps=Demo.eps();seen={'vod:6':1,'vod:9':1,'ep:d11':1,'ep:d12':2,'ep:d13':3};sn={'series:41':[3,12],'series:44':[8,8]};pos['ep:d14']=900;cont['series:41']={ts:5,p:33,e:'Odcinek 4',id:'d14'};pos['vod:2']=980;if(!rch.length)rch=['92','90','94','96'];render();foc($('.hero .f'))}
 else if(acc)idb('readonly',function(s){return s.get('data')}).then(function(x){if(x&&x.vod){useData(x);startView();topLoad();setTimeout(epCheck,8000);started();synGo();/* biblioteka sprzed 1.7.0 nie wie, ktore kanaly maja archiwum */if(RAW.live.some(function(i){return i.ar===undefined}))setTimeout(update,4000)}else{D=null;render();login();started();update()}});
