@@ -1,1 +1,1 @@
-window.ADITV_WGT='1.13.0';
+window.ADITV_WGT='1.14.0';
