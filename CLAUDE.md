@@ -50,12 +50,12 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Głosy w Zwierzątkach (`GL`): pies, kot, świnka i żaba to nagrania CC0 z freesound.org (przez ESC-50), reszta zrobiona komputerowo. Dotyk: `petTap`, trzy szybkie klepnięcia: chichot, głaskanie: `petRub` i `PZ`.
 - Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
 
-## Gry na kamerę (w „Gry dla dzieci”, od 1.7.0)
-- Kafelek „Gry na kamerę”, widoki w `KG` (lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
-- Kamera: `camOn`, `camOff` (`getUserMedia`). Wymaga uprawnienia `mediacapture` w `config.xml`, czyli jednorazowej instalacji pliku `.wgt`. Starsza instalacja pokaże o tym komunikat (`oldApp`).
+## Gry na kamerę (osobna aplikacja)
+- Kod jest w `gry/zrodlo/index.html`, ale w „Gry dla dzieci” nie ma do nich kafelka (decyzja Adiego). Menu pokazuje tylko aplikacja „Gry na kamerę” (`SAM`). Widoki w `KG` (lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
+- Kamera: `camOn`, `camOff` (`getUserMedia`). Uprawnienia są w `kamera/zrodlo/config.xml`.
 - Obraz zostaje w aplikacji: nie zapisuj go i nie wysyłaj. Kamera gaśnie po wyjściu z gier na kamerę. Zdjęcia z budki są tylko w pamięci.
 - Ruch: różnica klatek na siatce `M` (`grab`, `hand`), połowy ekranu w `LV`. Twarze: pico (MIT), dane `FF`, `scanner` szuka, `track` śledzi z przechyłem. Przebrania: `MA`. Obrazki 3D: `KI` (Fluent Emoji, MIT).
-- Telewizor daje kamerę tylko aplikacji z uprawnieniem `http://developer.samsung.com/privilege/camera` i podpisem Partner (stan wiedzy 1.01.2027, do potwierdzenia na Movingstyle). Dlatego jest osobna aplikacja `kamera/zrodlo` (`GryKamera1`, `GryNaKamere.wgt`): ta sama treść i te same aktualizacje co `gry`, flaga `WGT.tylko`. Podpis Partner ma inny certyfikat autora, więc nie wgrywaj nim `GryDzieci1`, bo trzeba by usunąć starą wersję z obrazkami dzieci. Wersje w obu `config.xml` muszą być takie same.
+- Telewizor daje kamerę tylko aplikacji z uprawnieniem `http://developer.samsung.com/privilege/camera` i podpisem Partner (potwierdzone na Movingstyle 1.01.2027; w Apps2Samsung: Ustawienia, Instalowanie, Typ certyfikatu: Partner, potem z powrotem Automatyczny). Dlatego jest osobna aplikacja `kamera/zrodlo` (`GryKamera1`, `GryNaKamere.wgt`): ta sama treść i te same aktualizacje co `gry`, flaga `WGT.tylko`. Podpis Partner ma inny certyfikat autora, więc nie wgrywaj nim `GryDzieci1`, bo trzeba by usunąć starą wersję z obrazkami dzieci. Wersje w obu `config.xml` muszą być takie same.
 - „Pokaz bez kamery” (`demo`) służy do podglądu na iPhonie.
 
 ## Odtwarzacz, EPG, zwiastuny

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Gry dla dzieci</title>
-<meta name="claude:search" content="Gry dla dzieci po polsku. Dziewięć gier na kamerę: magiczne lustro, krzywe zwierciadło, bańki, latające owoce, bramkarz. Dwanaście gier dotykowych: memory, kolorowanka, puzzle, literki, malowanie palcem, labirynt, znajdź różnice, łapanie owoców, pianinko z podświetlanymi klawiszami, powtórz melodię, kółko i krzyżyk, cztery w rzędzie oraz gry dla dwojga na podzielonym ekranie. Duże kolorowe kafelki, zimowe tło. Kids touch games, maze, spot the difference, piano, tic-tac-toe, connect four, jigsaw, colouring book.">
+<meta name="claude:search" content="Dwanaście gier dotykowych dla dzieci po polsku: memory, kolorowanka, puzzle, literki, malowanie palcem, labirynt, znajdź różnice, łapanie owoców, pianinko z podświetlanymi klawiszami, powtórz melodię, kółko i krzyżyk, cztery w rzędzie oraz gry dla dwojga na podzielonym ekranie. Duże kolorowe kafelki, zimowe tło. Kids touch games, maze, spot the difference, piano, tic-tac-toe, connect four, jigsaw, colouring book.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>@font-face{font-family:'Baloo 2';font-weight:600;src:url(baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}@font-face{font-family:'Baloo 2';font-weight:800;src:url(baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}@font-face{font-family:'Baloo 2';font-weight:600;src:url(baloo-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}@font-face{font-family:'Baloo 2';font-weight:800;src:url(baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}[data-a="full"]{display:none}:focus{outline:6px solid #26304f;outline-offset:3px}svg :focus{outline:10px solid #e5484d}</style>
 <style>
@@ -34,8 +34,8 @@ main{flex:1;min-height:0;display:flex}
 .home{flex:1;display:grid;gap:clamp(8px,1.8vmin,24px);grid-template:repeat(3,minmax(0,1fr))/repeat(4,1fr)}
 @media(orientation:portrait){.home{grid-template:repeat(6,minmax(0,1fr))/1fr 1fr}}
 .home button{border-radius:clamp(22px,4vmin,48px);color:#fff;display:flex;flex-direction:column;align-items:center;gap:.3em;padding:clamp(8px,1.7vmin,22px);font-weight:800;font-size:clamp(17px,3.5vmin,40px);line-height:1.05;min-height:0}
-.h5{grid-template:repeat(3,minmax(0,1fr))/minmax(0,1.15fr) repeat(4,minmax(0,1fr))}.ktl{grid-row:1/4}.kh{grid-template:repeat(3,minmax(0,1fr))/repeat(3,1fr)}.kh img{flex:1;min-height:0;width:100%;object-fit:contain}
-@media(orientation:portrait){.h5{grid-template:repeat(7,minmax(0,1fr))/1fr 1fr}.ktl{grid-row:auto;grid-column:1/3}.kh{grid-template:repeat(5,minmax(0,1fr))/1fr 1fr}.kh button:last-child{grid-column:1/3}}
+.kh{grid-template:repeat(3,minmax(0,1fr))/repeat(3,1fr)}.kh img{flex:1;min-height:0;width:100%;object-fit:contain}
+@media(orientation:portrait){.kh{grid-template:repeat(5,minmax(0,1fr))/1fr 1fr}.kh button:last-child{grid-column:1/3}}
 .cam{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:clamp(16px,3vmin,36px);background:var(--ink)}#ks,#ko{position:absolute;top:0;right:0;bottom:0;left:0}#ks canvas{width:100%;height:100%;display:block;touch-action:none}
 #ko{display:grid;place-items:center;pointer-events:none;padding:12px}#ko button{pointer-events:auto}.kbx{background:#fff;border-radius:36px;padding:clamp(14px,3.4vmin,40px);text-align:center;display:grid;gap:clamp(8px,1.8vmin,20px);justify-items:center;max-width:min(92%,24em);font-size:clamp(18px,3.2vmin,36px)}.kbx b{font-size:1.35em;font-weight:800;line-height:1.05}.kbx img{height:16vmin}.kbx small{font-size:clamp(14px,2vmin,22px)}.kbx .next{min-height:56px;margin:4px}.kd{background:#e3e7f5}
 .kdm{position:absolute;left:12px;right:12px;bottom:12px;margin:auto;width:fit-content;max-width:96%;background:#26304fe0;color:#fff;border-radius:22px;padding:8px 16px;font-size:clamp(14px,2vmin,22px);text-align:center}.kdm button{color:var(--ink);padding:0 .9em;margin-left:8px}
@@ -443,8 +443,7 @@ const sys=()=>`<button data-a="snd" aria-label="${S.snd?'Wyłącz dźwięk':'Wł
 const bar=(t,x)=>`<button data-a="go:" aria-label="Wróć do menu">${ico('M3 12L12 4l9 8M6 10v10h12V10')}</button><h2>${t}</h2>${x}${sys()}`;
 
 const V={
-'':()=>[`<h1>Gry dla dzieci</h1>${sys()}`,`<div class="home h5">
-<button data-a="go:kamera" class="ktl" style="background:#ff7a45;color:var(--ink)"><svg viewBox="0 0 200 330"><rect x="14" y="14" width="172" height="240" rx="30" fill="#fff"/><rect x="28" y="28" width="144" height="212" rx="20" fill="#8fdcf5"/><image href="${A3.lis}" x="30" y="96" width="140" height="140"/><image href="${KI.korona}" x="56" y="34" width="88" height="88"/><image href="${KI.banka}" x="108" y="18" width="90" height="90"/><image href="${KI.aparat}" x="38" y="208" width="124" height="124"/></svg>Gry na kamerę</button>
+'':()=>[`<h1>Gry dla dzieci</h1>${sys()}`,`<div class="home">
 <button data-a="go:memory" style="background:var(--red)"><svg viewBox="0 0 230 110"><rect x="5" y="5" width="100" height="100" rx="18" fill="#fff"/><svg x="13" y="13" width="84" height="84" viewBox="0 0 100 100">${A.lis}</svg><rect x="125" y="5" width="100" height="100" rx="18" fill="#fff"/><svg x="133" y="13" width="84" height="84" viewBox="0 0 100 100">${A.panda}</svg></svg>Memory</button>
 <button data-a="go:kolorowanka" style="background:var(--vio)"><svg viewBox="0 0 800 600">${pic('motyl',{3:'#fff',5:'#fff',8:'#fff',12:'#fff'})}</svg>Kolorowanka</button>
 <button data-a="go:puzzle" style="background:var(--tea)"><svg viewBox="-20 -20 860 660">${[0,1,2,3].map(i=>{const x=i%2,y=i>>1;return `<svg x="${x*(i==1?440:420)}" y="${y*320-(i==1?20:0)}" width="400" height="300" viewBox="${x*400} ${y*300} 400 300">${pic('rakieta',{})}</svg>`}).join('')}</svg>Puzzle</button>
