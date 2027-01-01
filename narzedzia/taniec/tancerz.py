@@ -6,17 +6,27 @@ def fut(n,c): return prosty(n,c,.85,0,Sheen_Weight=.9,Sheen_Roughness=.4,Subsurf
 F={'krolik':((.86,.80,.78),(.95,.55,.60)),'mis':((.33,.15,.06),(.75,.50,.28)),'kotka':((.80,.38,.10),(.95,.85,.72))}[KTO]
 M['f']=fut('f',F[0]); M['j']=fut('j',(F[1] if KTO!='krolik' else (.96,.93,.92))); M['ucho']=fut('u',F[1]); M['czarny']=prosty('cz',(.012,.01,.014),.08,0,Coat_Weight=1.); M['bialy']=prosty('b',(1,1,1),.2)
 M['nos']=prosty('nos',{'krolik':(.9,.30,.38),'mis':(.03,.015,.01),'kotka':(.85,.30,.32)}[KTO],.25,0,Coat_Weight=.6); M['rum']=prosty('rum',(.95,.35,.38),.9); M['zloto']=prosty('zl',(1,.68,.28),.2,1); M['usta']=prosty('us',(.25,.05,.05),.5)
-KOL={'krolik':(.85,.12,.36),'mis':(.04,.22,.75),'kotka':(.10,.50,.42)}[KTO]; M['str']=prosty('str',KOL,.4,.2,Sheen_Weight=.6); M['str2']=prosty('str2',tuple(min(1,c*1.5+.08) for c in KOL),.45,.1)
-# poza: bio (x,z), glowa przechyl, rece (L,P) [lokiec,dlon], stopy
-P={
-'luz':  dict(b=(.16,0),h=.16,L=[(-1.15,-.25,1.75),(-.95,-.75,2.15)],R=[(1.25,-.1,1.55),(1.55,-.45,1.15)],s=[(-.48,0,0),(.58,-.1,0)]),
-'bok':  dict(b=(-.14,0),h=.14,L=[(-1.15,-.15,1.65),(-.85,-.55,1.35)],R=[(1.35,-.1,2.35),(2.0,-.25,3.25)],s=[(-.5,0,0),(.75,-.1,0)]),
-'gora': dict(b=(0,.04),h=0,L=[(-1.5,-.1,2.85),(-1.2,-.25,4.25)],R=[(1.5,-.1,2.85),(1.2,-.25,4.25)],s=[(-.52,0,0),(.52,0,0)]),
-'boki': dict(b=(0,0),h=-.08,L=[(-1.25,-.05,2.1),(-2.0,-.2,2.1)],R=[(1.25,-.05,2.1),(2.0,-.2,2.1)],s=[(-.7,0,0),(.7,0,0)]),
-'klask':dict(b=(0,0),h=.1,L=[(-1.1,-.6,1.75),(-.17,-1.35,2.0)],R=[(1.1,-.6,1.75),(.17,-1.35,2.0)],s=[(-.5,0,0),(.5,0,0)]),
-'dol':  dict(b=(0,-.62),h=0,L=[(-1.35,-.3,1.2),(-1.6,-.8,1.45)],R=[(1.35,-.3,1.2),(1.6,-.8,1.45)],s=[(-.95,-.1,0),(.95,-.1,0)]),
-'skok': dict(b=(0,.75),h=0,L=[(-1.35,0,3.1),(-1.85,-.2,4.0)],R=[(1.35,0,3.1),(1.85,-.2,4.0)],s=[(-1.05,.1,.85),(1.05,.1,.85)]),
-}[POZA]
+KOL={'krolik':(.85,.12,.36),'mis':(.55,.03,.05),'kotka':(.10,.50,.42)}[KTO]; M['rl']=prosty('rl',(1,.20,.01),.45,0,Sheen_Weight=.3); M['rp']=prosty('rp',(.01,.22,.95),.45,0,Sheen_Weight=.3); M['str']=prosty('str',KOL,.4,.2,Sheen_Weight=.6); M['str2']=prosty('str2',tuple(min(1,c*1.5+.08) for c in KOL),.45,.1)
+# ruch: klatka 0..1 miedzy poza wyjsciowa a koncowa
+KL=float(os.environ.get('KL','1'))
+ST=dict(b=(0,0),h=0,L=[(-1.05,-.15,1.5),(-1.15,-.45,.85)],R=[(1.05,-.15,1.5),(1.15,-.45,.85)],s=[(-.48,0,0),(.48,0,0)])
+def odb(p): z=lambda q:(-q[0],)+tuple(q[1:]); return dict(b=(-p['b'][0],p['b'][1]),h=-p['h'],L=[z(q) for q in p['R']],R=[z(q) for q in p['L']],s=[z(p['s'][1]),z(p['s'][0])])
+PR=dict(b=(-.12,0),h=.13,L=[(-1.1,-.15,1.5),(-1.15,-.5,.95)],R=[(1.50,-.1,2.75),(1.50,-.25,4.15)],s=[(-.5,0,0),(.72,-.1,0)])
+KU=dict(b=(0,-.50),h=0,L=[(-1.25,.1,1.35),(-1.45,.2,.75)],R=[(1.25,.1,1.35),(1.45,.2,.75)],s=[(-.6,0,0),(.6,0,0)])
+SK=dict(b=(0,1.0),h=0,L=[(-1.35,0,3.2),(-1.75,-.2,4.45)],R=[(1.35,0,3.2),(1.75,-.2,4.45)],s=[(-.95,.1,1.05),(.95,.1,1.05)])
+KA=dict(b=(0,0),h=0,L=[(-1.35,-.55,1.9),(-1.55,-1.0,2.35)],R=[(1.35,-.55,1.9),(1.55,-1.0,2.35)],s=[(-.5,0,0),(.5,0,0)])
+KB=dict(b=(0,0),h=.06,L=[(-1.1,-.6,1.75),(-.17,-1.35,2.0)],R=[(1.1,-.6,1.75),(.17,-1.35,2.0)],s=[(-.5,0,0),(.5,0,0)])
+GO=dict(b=(0,.05),h=0,L=[(-1.5,-.1,2.85),(-1.25,-.25,4.3)],R=[(1.5,-.1,2.85),(1.25,-.25,4.3)],s=[(-.52,0,0),(.52,0,0)])
+BO=dict(b=(0,0),h=0,L=[(-1.25,-.05,2.15),(-2.15,-.2,2.2)],R=[(1.25,-.05,2.15),(2.15,-.2,2.2)],s=[(-.62,0,0),(.62,0,0)])
+DO=dict(b=(0,-.68),h=0,L=[(-1.1,-.6,1.35),(-.62,-1.25,1.55)],R=[(1.1,-.6,1.35),(.62,-1.25,1.55)],s=[(-.95,-.1,0),(.95,-.1,0)])
+L1=dict(b=(.22,0),h=.17,L=[(-1.1,-.35,1.65),(-.75,-.95,2.0)],R=[(1.25,-.2,1.6),(1.45,-.65,1.75)],s=[(-.42,0,0),(.60,-.1,0)])
+RU={'gora':[ST,GO],'prawo':[ST,PR],'lewo':[ST,odb(PR)],'boki':[ST,BO],'klask':[KA,KB],'dol':[ST,DO],'skok':[ST,KU,SK],'luz':[L1,dict(ST,b=(0,-.1)),odb(L1),dict(ST,b=(0,-.1)),L1]}[POZA]
+def mie(a,b,t):
+    f=lambda x,y:tuple(u+(v-u)*t for u,v in zip(x,y)); q=dict(b=f(a['b'],b['b']),h=a['h']+(b['h']-a['h'])*t,s=[f(x,y) for x,y in zip(a['s'],b['s'])])
+    for k,g in(('L',-1),('R',1)):
+        q[k]=[f(x,y) for x,y in zip(a[k],b[k])]; w=abs(b[k][1][2]-a[k][1][2])*.33*math.sin(pi*t); q[k]=[(q[k][0][0]+g*w*.3,)+q[k][0][1:],(q[k][1][0]+g*w,)+q[k][1][1:]]  # dlon idzie lukiem
+    return q
+_n=len(RU)-1; _i=min(_n-1,int(KL*_n)); _u=KL*_n-_i; P=mie(RU[_i],RU[_i+1],_u*_u*(3-2*_u))
 bx,bz=P['b']; T=np.array([bx,0,bz])
 def obr(p,a,o): p=np.array(p,float)-o; c,s=math.cos(a),math.sin(a); return np.array([p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c])+o
 S0=T+[0,0,2.15]; HC=np.array([bx*.4,-.05,bz+3.12]); ha=P['h']
@@ -27,9 +37,9 @@ elip(T+[0,.02,1.62],(.80,.68,.95),'f'); elip(T+[0,-.27,1.60],(.56,.47,.72),'j')
 for s,k in((-1,0),(1,1)):
     st=np.array(P['s'][k]); hip=T+[s*.38,0,1.0]; kn=(hip+st+[0,0,.3])/2+[s*.16,-.28,.05]
     tube('n',krzywa([hip,kn,st+[0,.02,.28]],30),np.linspace(.34,.24,30),M['f'],32); elip(st+[s*.05,-.16,.18],(.27,.42,.20),'f' if KTO!='krolik' else 'str'); 
-    R_=P['R' if k else 'L']; e,h=np.array(R_[0])+[bx,0,0],np.array(R_[1])+[bx,0,0]; dz=bz if POZA in('luz','bok','gora','boki','klask') else 0; e[2]+=dz; h[2]+=dz
-    sh=T+[s*.60,-.02,2.18]; tube('r',krzywa([sh,e,h],40),np.linspace(.25,.19,40),M['f'],32); elip(h,(.25,.24,.25),'j' if KTO!='krolik' else 'f'); elip(sh,(.26,.26,.26),'f')
-    tube('bran',[h+(e-h)/np.linalg.norm(e-h)*.33+.0*a for a in(0,1)],.21,M['zloto'],24) if 0 else kula(tuple(h+(e-h)/np.linalg.norm(e-h)*.27),.225,M['str'],32)
+    R_=P['R' if k else 'L']; e,h=np.array(R_[0])+[bx,0,0],np.array(R_[1])+[bx,0,0]; 
+    sh=T+[s*.60,-.02,2.18]; tube('r',krzywa([sh,e,h],40),np.linspace(.25,.19,40),M['f'],32); elip(h,(.33,.31,.33),'rl' if s<0 else 'rp'); elip(sh,(.26,.26,.26),'f')
+    tube('bran',[h+(e-h)/np.linalg.norm(e-h)*.33+.0*a for a in(0,1)],.21,M['zloto'],24) if 0 else kula(tuple(h+(e-h)/np.linalg.norm(e-h)*.27),.255,M['rl' if s<0 else 'rp'],32)
 # glowa
 elip(gl_((0,0,0)),(1.02,.90,.90),'f',ha); elip(gl_((0,-.62,-.28)),(.44,.36,.31),'j',ha)
 elip(gl_((0,-.97,-.13)),(.13,.09,.09),'nos',ha)
@@ -42,7 +52,7 @@ for s in(-1,1):
 U=[gl_((.17*math.sin(a),-.97-.02*math.cos(a*2),-.30-.15*math.cos(a)+.02)) for a in np.linspace(-1.35,1.35,20)]; tube('usm',U,.022,M['usta'],10); elip(gl_((0,-.955,-.385)),(.095,.04,.06),'rum',ha)
 if KTO=='krolik':
     for s in(-1,1):
-        zg=-.35 if POZA in('skok',) else .18*s if POZA!='luz' else .3
+        zg=.18*s-bx*1.2
         c=krzywa([gl_((s*.36,.05,.75)),gl_((s*.50,.05,1.3)),gl_((s*.58+zg*.5,.0,1.85)),gl_((s*.55+zg,-.1,2.2))],40); q=np.linspace(0,1,40); tube('ucho',c,.24*np.sin(pi*(q*.86+.12))**.55+.01,M['f'],32); tube('uch2',c[3:-3]+np.array([0,-.13,0]),.155*np.sin(pi*(q[3:-3]*.86+.12))**.7,M['ucho'],24)
     for a in np.linspace(-1.15,1.15,11):  # wianek kwiatow
         p=pow(.66*math.sin(a),.68*math.cos(a)**1.0*.98+.02,-.03) if abs(a)<1.2 else 0; r=.10 if int(round(a*5))%2 else .13

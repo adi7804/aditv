@@ -1,0 +1,2 @@
+cd /home/claude/suknie; mkdir -p d2
+for p in gora prawo lewo boki klask dol skok luz; do for k in krolik mis kotka; do N=5; [ $p = luz ] && N=8; for i in $(seq 0 $N); do [ $p = luz ] && [ $i = 8 ] && continue; f=d2/$k-$p-$i.png; [ -f $f ] || { KL=$(python3 -c "print($i/$N)") timeout 400 python3 -W ignore tancerz.py $k $p .42 16 $PWD/d2/tmp$1.png >d2/log$1 2>&1 && mv d2/tmp$1.png $f; }; done; done; done; touch d2/KONIEC

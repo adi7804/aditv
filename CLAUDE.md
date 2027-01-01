@@ -59,7 +59,10 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - „Pokaz bez kamery” (`demo`) służy do podglądu na iPhonie.
 - Księżniczki (`ksiezniczki`): żywa buzia w złotej ramie, a suknia, fryzura (z kolorem), korona i makijaż to osobne warstwy do mieszania. Nie zmieniamy ubrań dzieci na obrazie z kamery, stroje są tylko namalowane.
 - Przebieg (`KSC.f`): `start`, `live` (skan buzi), `ok` (ocena), pusto (przebieranie). Kamera działa tylko w czasie skanu, zdjęcie buzi jest tylko w pamięci (`KSK`) i znika po zamknięciu aplikacji. Każda osoba ma własny panel (`ksia(j)`, `data-q`), działa na `pointerdown`, żeby dwie osoby mogły klikać naraz.
-- Gry taneczne (`TAN`): muzyka własna z nut w `PIO`, gra ją `mkrok` przez WebAudio (`mgraj`, `mstop`, `mbt` = numer uderzenia). Figury `RU`, trafienia `zrob` (ruch w `strefy` koło buzi, przysiad i podskok z ruchu buzi). Tancerze `TN` to własne modele 3D (`narzedzia/ksiezniczki/tancerz.py`), pozy w `kamera/obrazy/t_*.webp`.
+- Gry taneczne (`TAN`): dzieci nie zdążą czytać, więc polecenia mówi głos, a tancerz pokazuje ruch. Nie dodawaj napisów z poleceniami.
+- Muzyka w tańcach: prawdziwe nagrania CC0 (Adi nie chce brzmienia syntezatora), pętle w `kamera/obrazy/m_*.mp3`, tempo w `PIO`. Autorzy: HoliznaCC0 (Wesoło, Groove), Alexander Nakarada (Fajerwerki, Wakacje), Kevin MacLeod (Funky, Bollywood, Słońce), FreePD (Ukulele). Źródło: github.com/SoundSafari/CC0-1.0-Music. `mgraj`, `mstop`, `mbt` = numer uderzenia.
+- Głos: `gmow('klucz')`, zdania w `GLS`, plik `glos.mp3` (piper, głos Gosia, CC0), robi go `narzedzia/taniec/mow.py`. Przy wejściu do każdej gry na kamerę mówi `i_nazwa`.
+- Tancerze `TN`: własne modele 3D (`narzedzia/taniec/tancerz.py`), ruch w paskach 6 klatek `r_kto_ruch.webp`. Lewa ręka na ekranie pomarańczowa, prawa niebieska, kółka przy dziecku w tych samych kolorach (`RK`). Trafienia: `zrob`, `strefy`.
 - Obrazki warstw są w `kamera/obrazy` (nie w `aktualizacja.json`, bo ta siedzi w localStorage). Gra pobiera je z `main` i trzyma w IndexedDB `gryobrazy`. Położenie warstw: `KPOZ`, miniatury: `KMI`. Po zmianie obrazka podnieś `WER` w `obrazy.py` i `KWER` w grze.
 - Stroje są wymyślone i zrobione w 3D (Blender, `narzedzia/ksiezniczki/stroje.py`, ścieżki ustawione na katalog roboczy). Makijaż rysuje `KMK`. Bez postaci z bajek i filmów.
 
