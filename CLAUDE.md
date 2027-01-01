@@ -51,12 +51,15 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
 
 ## Gry na kamerę (osobna aplikacja)
-- Kod jest w `gry/zrodlo/index.html`, ale w „Gry dla dzieci” nie ma do nich kafelka (decyzja Adiego). Menu pokazuje tylko aplikacja „Gry na kamerę” (`SAM`). Widoki w `KG` (lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
+- Kod jest w `gry/zrodlo/index.html`, ale w „Gry dla dzieci” nie ma do nich kafelka (decyzja Adiego). Menu pokazuje tylko aplikacja „Gry na kamerę” (`SAM`). Widoki w `KG` (ksiezniczki, lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
 - Kamera: `camOn`, `camOff` (`getUserMedia`). Uprawnienia są w `kamera/zrodlo/config.xml`.
 - Obraz zostaje w aplikacji: nie zapisuj go i nie wysyłaj. Kamera gaśnie po wyjściu z gier na kamerę. Zdjęcia z budki są tylko w pamięci.
 - Ruch: różnica klatek na siatce `M` (`grab`, `hand`), połowy ekranu w `LV`. Twarze: pico (MIT), dane `FF`, `scanner` szuka, `track` śledzi z przechyłem. Przebrania: `MA`. Obrazki 3D: `KI` (Fluent Emoji, MIT).
 - Telewizor daje kamerę tylko aplikacji z uprawnieniem `http://developer.samsung.com/privilege/camera` i podpisem Partner (potwierdzone na Movingstyle 1.01.2027; w Apps2Samsung: Ustawienia, Instalowanie, Typ certyfikatu: Partner, potem z powrotem Automatyczny). Dlatego jest osobna aplikacja `kamera/zrodlo` (`GryKamera1`, `GryNaKamere.wgt`): ta sama treść i te same aktualizacje co `gry`, flaga `WGT.tylko`. Podpis Partner ma inny certyfikat autora, więc nie wgrywaj nim `GryDzieci1`, bo trzeba by usunąć starą wersję z obrazkami dzieci. Wersje w obu `config.xml` muszą być takie same.
 - „Pokaz bez kamery” (`demo`) służy do podglądu na iPhonie.
+- Księżniczki (`ksiezniczki`): żywa buzia w złotej ramie, a suknia, fryzura (z kolorem), korona i makijaż to osobne warstwy do mieszania. Nie zmieniamy ubrań dzieci na obrazie z kamery, stroje są tylko namalowane.
+- Obrazki warstw są w `kamera/obrazy` (nie w `aktualizacja.json`, bo ta siedzi w localStorage). Gra pobiera je z `main` i trzyma w IndexedDB `gryobrazy`. Położenie warstw: `KPOZ`, miniatury: `KMI`. Po zmianie obrazka podnieś `WER` w `obrazy.py` i `KWER` w grze.
+- Stroje są wymyślone i zrobione w 3D (Blender, `narzedzia/ksiezniczki/stroje.py`, ścieżki ustawione na katalog roboczy). Makijaż rysuje `KMK`. Bez postaci z bajek i filmów.
 
 ## Odtwarzacz, EPG, zwiastuny
 - Przewijanie: pasek ma fokus, strzałki lewo/prawo (też trzymane) ustawiają cel w `P.sk`, `seekTo` idzie dopiero po puszczeniu.
