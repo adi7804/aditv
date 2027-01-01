@@ -50,6 +50,13 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Głosy w Zwierzątkach (`GL`): pies, kot, świnka i żaba to nagrania CC0 z freesound.org (przez ESC-50), reszta zrobiona komputerowo. Dotyk: `petTap`, trzy szybkie klepnięcia: chichot, głaskanie: `petRub` i `PZ`.
 - Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
 
+## Gry na kamerę (w „Gry dla dzieci”, od 1.7.0)
+- Kafelek „Gry na kamerę”, widoki w `KG` (lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
+- Kamera: `camOn`, `camOff` (`getUserMedia`). Wymaga uprawnienia `mediacapture` w `config.xml`, czyli jednorazowej instalacji pliku `.wgt`. Starsza instalacja pokaże o tym komunikat (`oldApp`).
+- Obraz zostaje w aplikacji: nie zapisuj go i nie wysyłaj. Kamera gaśnie po wyjściu z gier na kamerę. Zdjęcia z budki są tylko w pamięci.
+- Ruch: różnica klatek na siatce `M` (`grab`, `hand`), połowy ekranu w `LV`. Twarze: pico (MIT), dane `FF`, `scanner` szuka, `track` śledzi z przechyłem. Przebrania: `MA`. Obrazki 3D: `KI` (Fluent Emoji, MIT).
+- „Pokaz bez kamery” (`demo`) służy do podglądu na iPhonie.
+
 ## Odtwarzacz, EPG, zwiastuny
 - Przewijanie: pasek ma fokus, strzałki lewo/prawo (też trzymane) ustawiają cel w `P.sk`, `seekTo` idzie dopiero po puszczeniu.
 - Dźwięk i napisy: `getTotalTrackInfo`, `setSelectTrack`. Napisy rysujemy sami w `#sub`. Napisów obrazkowych (typ 1) nie pokażemy. Gdy TV nie podaje języka, bierzemy go z nagłówka MKV (`probe`, `mkvTracks`), a w ostateczności z treści napisów (`sniff`).
