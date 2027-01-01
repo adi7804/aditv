@@ -51,7 +51,7 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Nie wpisuj imion dzieci do repozytorium. Imiona są w ustawieniach aplikacji na telewizorze.
 
 ## Gry na kamerę (osobna aplikacja)
-- Kod jest w `gry/zrodlo/index.html`, ale w „Gry dla dzieci” nie ma do nich kafelka (decyzja Adiego). Menu pokazuje tylko aplikacja „Gry na kamerę” (`SAM`). Widoki w `KG` (ksiezniczki, lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
+- Kod jest w `gry/zrodlo/index.html`, ale w „Gry dla dzieci” nie ma do nich kafelka (decyzja Adiego). Menu pokazuje tylko aplikacja „Gry na kamerę” (`SAM`). Widoki w `KG` (ksiezniczki, taniec, uklad, rytm, disko, lustro, krzywe, budka, banki, zniwa, bramkarz, babajaga, wyscig, czary), wspólna pętla `kstep`. Świat ma wysokość 900 i zmienną szerokość `CW`.
 - Kamera: `camOn`, `camOff` (`getUserMedia`). Uprawnienia są w `kamera/zrodlo/config.xml`.
 - Obraz zostaje w aplikacji: nie zapisuj go i nie wysyłaj. Kamera gaśnie po wyjściu z gier na kamerę. Zdjęcia z budki są tylko w pamięci.
 - Ruch: różnica klatek na siatce `M` (`grab`, `hand`), połowy ekranu w `LV`. Twarze: pico (MIT), dane `FF`, `scanner` szuka, `track` śledzi z przechyłem. Przebrania: `MA`. Obrazki 3D: `KI` (Fluent Emoji, MIT).
@@ -59,6 +59,7 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - „Pokaz bez kamery” (`demo`) służy do podglądu na iPhonie.
 - Księżniczki (`ksiezniczki`): żywa buzia w złotej ramie, a suknia, fryzura (z kolorem), korona i makijaż to osobne warstwy do mieszania. Nie zmieniamy ubrań dzieci na obrazie z kamery, stroje są tylko namalowane.
 - Przebieg (`KSC.f`): `start`, `live` (skan buzi), `ok` (ocena), pusto (przebieranie). Kamera działa tylko w czasie skanu, zdjęcie buzi jest tylko w pamięci (`KSK`) i znika po zamknięciu aplikacji. Każda osoba ma własny panel (`ksia(j)`, `data-q`), działa na `pointerdown`, żeby dwie osoby mogły klikać naraz.
+- Gry taneczne (`TAN`): muzyka własna z nut w `PIO`, gra ją `mkrok` przez WebAudio (`mgraj`, `mstop`, `mbt` = numer uderzenia). Figury `RU`, trafienia `zrob` (ruch w `strefy` koło buzi, przysiad i podskok z ruchu buzi). Tancerze `TN` to własne modele 3D (`narzedzia/ksiezniczki/tancerz.py`), pozy w `kamera/obrazy/t_*.webp`.
 - Obrazki warstw są w `kamera/obrazy` (nie w `aktualizacja.json`, bo ta siedzi w localStorage). Gra pobiera je z `main` i trzyma w IndexedDB `gryobrazy`. Położenie warstw: `KPOZ`, miniatury: `KMI`. Po zmianie obrazka podnieś `WER` w `obrazy.py` i `KWER` w grze.
 - Stroje są wymyślone i zrobione w 3D (Blender, `narzedzia/ksiezniczki/stroje.py`, ścieżki ustawione na katalog roboczy). Makijaż rysuje `KMK`. Bez postaci z bajek i filmów.
 
