@@ -529,18 +529,21 @@ const vid=document.createElement('video');vid.muted=true;vid.autoplay=true;vid.p
 const KS=()=>{const k=S.kam||(S.kam={});k.m=k.m||'korona';k.e=k.e||'gruby';k.b=k.b||'tecza';k.pl=k.pl||2;k.r=k.r||{};if(k.zn==null)k.zn=true;return k};
 
 /* kamera */
+const SAM=!!(window.WGT&&WGT.tylko=='kamera'),KM=SAM?'':'kamera';/* osobna aplikacja Gry na kamerę */
 const C={st:'off',err:'',n:0,s:null,tm:-1,fresh:false};
 const oldApp=()=>{const w=window.WGT&&window.WGT.v;if(!w)return false;const [a,b]=w.split('.').map(Number);return a<2&&b<7};
 const askTv=()=>new Promise(ok=>{let d=0;const f=()=>{if(!d){d=1;ok()}};setTimeout(f,20000);try{const p=window.tizen&&tizen.ppm;if(!p||!p.requestPermission)return f();p.requestPermission('http://tizen.org/privilege/mediacapture',f,f)}catch(e){f()}});
 const gum=o=>{const m=navigator.mediaDevices;if(m&&m.getUserMedia)return m.getUserMedia(o);const g=navigator.webkitGetUserMedia||navigator.getUserMedia;return g?new Promise((a,b)=>g.call(navigator,o,a,b)):Promise.reject({name:'BrakObslugi'})};
 const camDrop=()=>{if(C.s){C.s.getTracks().forEach(t=>t.stop());C.s=null}vid.srcObject=null;C.tm=-1};
 const camOff=()=>{clearTimeout(koff);C.n++;camDrop();C.st='off'};
-const camOn=()=>{clearTimeout(koff);if(C.st!='off'&&C.st!='err')return;const n=++C.n;C.st='ask';C.err='';kover();
+const diag=n=>{let f='?';try{f=tizen.systeminfo.getCapability('http://tizen.org/feature/camera')}catch(e){}const m=navigator.mediaDevices,end=l=>{if(n!=C.n)return;C.info=`cam:${f}, urz:${l}, v${(window.WGT&&WGT.v)||'-'}${SAM?'K':''}`;kover()};
+ if(!m||!m.enumerateDevices)return end('brak');m.enumerateDevices().then(d=>end(d.length+(d.length?' ('+d.map(x=>x.kind.slice(0,6)).join(' ')+')':'')),()=>end('blad'))};
+const camOn=()=>{clearTimeout(koff);if(C.st!='off'&&C.st!='err')return;const n=++C.n;C.st='ask';C.err=C.info='';kover();
  const first=e=>{if(e&&(e.name=='NotAllowedError'||e.name=='BrakObslugi'||e.name=='NotFoundError'))throw e;return gum({video:true,audio:false})};
  askTv().then(()=>gum({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false})).catch(first).then(s=>{
   if(n!=C.n){s.getTracks().forEach(t=>t.stop());return}
   C.s=s;vid.srcObject=s;const p=vid.play();if(p&&p.catch)p.catch(()=>{});s.getVideoTracks().forEach(t=>t.onended=()=>{if(C.s==s){camDrop();C.st='err';C.err='Odłączona';kover()}});
-  C.st='on';C.t0=performance.now();PV=null;FC=[];kover()}).catch(e=>{if(n!=C.n)return;C.st='err';C.err=(e&&(e.name||e.message))||'Nieznany';kover()})};
+  C.st='on';C.t0=performance.now();PV=null;FC=[];kover()}).catch(e=>{if(n!=C.n)return;C.st='err';C.err=(e&&(e.name||e.message))||'Nieznany';kover();diag(n)})};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(C.st=='on'||C.st=='ask')camOff()}else if(KG[S.view]&&C.st=='off')camOn()});
 
 /* pokaz bez kamery: rysowane dzieci, ręka idzie za palcem */
@@ -659,10 +662,10 @@ budka:{n:'Budka fotograficzna',i:'aparat',c:'#cf2f6b',d:'Cztery zdjęcia, za ka�
   else if(n<4)txc(n,CW/2,CH*.2,210);pill(`${g.s.length+1} z 4`,24,'#cf2f6b',190);if(g.fl>0){kx.fillStyle=`rgba(255,255,255,${g.fl})`;kx.fillRect(0,0,CW,CH);g.fl-=dt*2.5}}}};
 const KORD=['lustro','krzywe','budka','banki','zniwa','bramkarz','babajaga','wyscig','czary'];
 
-const ERR={NotFoundError:'Telewizor nie widzi kamery. Sprawdź, czy kabel USB jest wpięty.',NotAllowedError:'Kamera jest zablokowana. Zezwól aplikacji na kamerę.',NotReadableError:'Kamery używa teraz inna aplikacja. Zamknij ją i spróbuj ponownie.',Odłączona:'Kamera została odłączona.',BrakObslugi:'To urządzenie nie udostępnia kamery tej aplikacji.'};
+const ERR={NotFoundError:'Telewizor nie daje grze kamery. Zdejmij kamerę, załóż ją jeszcze raz i spróbuj ponownie.',NotAllowedError:'Kamera jest zablokowana. Zezwól aplikacji na kamerę.',NotReadableError:'Kamery używa teraz inna aplikacja. Zamknij ją i spróbuj ponownie.',Odłączona:'Kamera została odłączona.',BrakObslugi:'To urządzenie nie udostępnia kamery tej aplikacji.'};
 function kover(){const e=$('ko'),g=KG[S.view];if(!e||!g)return;const dm=C.st=='demo'?`<div class="kdm">Pokaz bez kamery. Przesuwaj palcem, a postać pomacha ręką. <button data-a="kc">Włącz kamerę</button></div>`:'';let h='';
  if(C.st=='ask')h='<div class="kbx"><b>Włączam kamerę…</b><span>Jeśli pojawi się pytanie o zgodę, wybierz Zezwól.</span></div>';
- else if(C.st=='err')h=`<div class="kbx"><b>Nie mam obrazu z kamery</b><span>${oldApp()?'Ta wersja aplikacji nie ma jeszcze zgody na kamerę. Trzeba raz zainstalować nową.':ERR[C.err]||'Coś poszło nie tak.'}</span><div><button class="next" data-a="kc">Spróbuj ponownie</button> <button class="next kd" data-a="kd">Pokaz bez kamery</button></div><small>Kod dla taty: ${String(C.err).replace(/[<&]/g,'')}</small></div>`;
+ else if(C.st=='err')h=`<div class="kbx"><b>Nie mam obrazu z kamery</b><span>${oldApp()?'Ta wersja aplikacji nie ma jeszcze zgody na kamerę. Trzeba raz zainstalować nową.':ERR[C.err]||'Coś poszło nie tak.'}</span><div><button class="next" data-a="kc">Spróbuj ponownie</button> <button class="next kd" data-a="kd">Pokaz bez kamery</button></div><small>Kod dla taty: ${String(C.err+(C.info?' | '+C.info:'')).replace(/[<&]/g,'')}</small></div>`;
  else if(!g.free&&KP==0)h=`<div class="kbx">${`<img alt="" src="${KI[g.i]}">`}<span>${g.d}</span><button class="next" data-a="ks">Start</button></div>`+dm;
  else if(S.view=='budka'&&KP==3)h=`<div class="kbt"><button class="next" data-a="ks">Jeszcze raz</button><span>Zdjęcia znikną po wyjściu z gry. Możesz je sfotografować telefonem.</span></div>`;
  else if(g.free)h=dm;e.innerHTML=h}
@@ -672,7 +675,7 @@ const kstep=t=>{const g=KG[S.view];if(!g||!kc.isConnected){krf=0;return}krf=requ
 const kmount=()=>{const w=$('ks');if(!w)return;w.appendChild(kc);const a=Math.max(.5,Math.min(2.2,w.clientWidth/Math.max(1,w.clientHeight))),nw=Math.round(CH*a/20)*20;if(nw!=CW||!fr.width||fr.height!=540){CW=nw;fr.height=540;fr.width=Math.round(540*CW/CH);gw=CW/20;gh=CH/20;an.width=gw;an.height=gh;M=new Uint8Array(gw*gh);PV=null;FH=320;FW=fa.width=Math.round(FH*CW/CH);fa.height=FH;px=null;scan=null;FC=[];ml.height=540;ml.width=fr.width}
  const q=Math.min(1,720/Math.max(1,w.clientHeight*Math.min(window.devicePixelRatio||1,2)))*Math.min(window.devicePixelRatio||1,2);const W=Math.max(1,Math.round(w.clientWidth*q)),H=Math.max(1,Math.round(w.clientHeight*q));if(kc.width!=W||kc.height!=H){kc.width=W;kc.height=H}
  if(C.st=='off')camOn();kover();if(!krf){klast=performance.now();krf=requestAnimationFrame(kstep)}};
-const kbar=(t,x)=>`<button data-a="go:kamera" aria-label="Wróć do gier na kamerę">${ico('M20 12H5M11 5l-7 7 7 7')}</button><h2>${t}</h2>${x}${sys()}`;
+const kbar=(t,x)=>`<button data-a="go:${KM}" aria-label="Wróć do gier na kamerę">${ico('M20 12H5M11 5l-7 7 7 7')}</button><h2>${t}</h2>${x}${sys()}`;
 const KX={lustro:()=>ch('kl','Losuj'),babajaga:()=>ch('kp:1','1 gracz',KS().pl==1)+ch('kp:2','2 graczy',KS().pl==2),czary:()=>ch('kz',KS().zn?'Ślad znika':'Ślad zostaje',KS().zn)+ch('kw','Wyczyść')};
 const KL={lustro:()=>`<div class="pal kpl">${Object.keys(MA).map(k=>`<button data-a="km:${k}" aria-label="${k}" class="${KS().m==k?'sel':''}"><img alt="" src="${KI[MI[k]||k]||A3[k]}"></button>`).join('')}</div>`,
  krzywe:()=>`<div class="kls">${Object.keys(EF).map(k=>ch('ke:'+k,EF[k][0],KS().e==k)).join('')}</div>`,
@@ -680,9 +683,10 @@ const KL={lustro:()=>`<div class="pal kpl">${Object.keys(MA).map(k=>`<button dat
 KORD.forEach(v=>{V[v]=()=>[kbar(KG[v].n,KX[v]?KX[v]():''),`<div class="draw"><div class="cam"><div id="ks"></div><div id="ko"></div></div>${KL[v]?KL[v]():''}</div>`];HOOK[v]=kmount});
 V.kamera=()=>[bar('Gry na kamerę','<span class="kin">Obraz zostaje na telewizorze</span>'),`<div class="home kh">${KORD.map(v=>`<button data-a="go:${v}" style="background:${KG[v].c}"><img alt="" src="${KI[KG[v].i]}">${KG[v].n}</button>`).join('')}</div>`];
 HOOK.kamera=()=>{Object.keys(KI).forEach(sprite)};
+if(SAM){V['']=()=>[`<h1>Gry na kamerę</h1>${sys()}`,V.kamera()[1]];HOOK['']=HOOK.kamera}
 addEventListener('resize',()=>{if(KG[S.view])kmount()});
 /* wołane przy każdej zmianie ekranu */
-const kgo=()=>{KP=KG[S.view]&&KG[S.view].free?2:0;PT=[];ptr.on=ptr.used=false;if(KG[S.view]&&KG[S.view].init)KG[S.view].init();mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,ml.width,ml.height);clearTimeout(koff);if(C.st=='demo'||C.st=='err'){if(!KG[S.view])C.st=S.view=='kamera'&&C.st=='demo'?'demo':'off'}else if(C.st!='off'&&!KG[S.view]){if(S.view=='kamera')koff=setTimeout(camOff,15000);else camOff()}};
+const kgo=()=>{KP=KG[S.view]&&KG[S.view].free?2:0;PT=[];ptr.on=ptr.used=false;if(KG[S.view]&&KG[S.view].init)KG[S.view].init();mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,ml.width,ml.height);clearTimeout(koff);if(C.st=='demo'||C.st=='err'){if(!KG[S.view])C.st=S.view==KM&&C.st=='demo'?'demo':'off'}else if(C.st!='off'&&!KG[S.view]){if(S.view==KM)koff=setTimeout(camOff,15000);else camOff()}};
 Object.assign(act,{ks(){$('win').hidden=true;tap();KG[S.view].init();PT=[];KP=1;kt=3;kover()},kc(){tap();camOff();camOn()},kd(){tap();clearTimeout(koff);C.n++;camDrop();C.st='demo';PV=null;kover()},
  km(k){KS().m=k;tap();draw()},kl(){const l=Object.keys(MA).filter(k=>k!=KS().m);act.km(l[rnd(l.length)])},ke(k){KS().e=k;tap();draw()},kb(k){KS().b=k;tap();draw()},kz(){KS().zn=!KS().zn;tap();draw()},kw(){mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,ml.width,ml.height);tap()},
  kp(n){KS().pl=+n;tap();$('win').hidden=true;KG.babajaga.init();KP=0;draw()}});

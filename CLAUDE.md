@@ -55,6 +55,7 @@ Dwie osobne aplikacje w tym samym repozytorium, z tą samą autoaktualizacją (t
 - Kamera: `camOn`, `camOff` (`getUserMedia`). Wymaga uprawnienia `mediacapture` w `config.xml`, czyli jednorazowej instalacji pliku `.wgt`. Starsza instalacja pokaże o tym komunikat (`oldApp`).
 - Obraz zostaje w aplikacji: nie zapisuj go i nie wysyłaj. Kamera gaśnie po wyjściu z gier na kamerę. Zdjęcia z budki są tylko w pamięci.
 - Ruch: różnica klatek na siatce `M` (`grab`, `hand`), połowy ekranu w `LV`. Twarze: pico (MIT), dane `FF`, `scanner` szuka, `track` śledzi z przechyłem. Przebrania: `MA`. Obrazki 3D: `KI` (Fluent Emoji, MIT).
+- Telewizor daje kamerę tylko aplikacji z uprawnieniem `http://developer.samsung.com/privilege/camera` i podpisem Partner (stan wiedzy 1.01.2027, do potwierdzenia na Movingstyle). Dlatego jest osobna aplikacja `kamera/zrodlo` (`GryKamera1`, `GryNaKamere.wgt`): ta sama treść i te same aktualizacje co `gry`, flaga `WGT.tylko`. Podpis Partner ma inny certyfikat autora, więc nie wgrywaj nim `GryDzieci1`, bo trzeba by usunąć starą wersję z obrazkami dzieci. Wersje w obu `config.xml` muszą być takie same.
 - „Pokaz bez kamery” (`demo`) służy do podglądu na iPhonie.
 
 ## Odtwarzacz, EPG, zwiastuny
