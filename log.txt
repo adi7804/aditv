@@ -1,0 +1,370 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project AdiTV.xcodeproj -scheme AdiTV -configuration Release -sdk appletvos -destination generic/platform=tvOS -derivedDataPath /tmp/b CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = appletvos26.5
+
+2027-01-02 12:32:31.879 xcodebuild[35004:86156] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'AdiTV' in project 'AdiTV' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/aditv/aditv/appletv/Zrodlo/Obrazy.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 85ba674fcee03907155ab9ba27452604
+Build description path: /tmp/b/Build/Intermediates.noindex/XCBuildData/85ba674fcee03907155ab9ba27452604.xcbuilddata
+CreateBuildDirectory /tmp/b/Build/Products
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    builtin-create-build-directory /tmp/b/Build/Products
+
+CreateBuildDirectory /tmp/b/Build/Intermediates.noindex
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    builtin-create-build-directory /tmp/b/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk /tmp/b/SDKStatCaches.noindex/appletvos26.5-23L470-688ef53f1462e2c8f657fdc38a81448f49b6f683f7fac10796348a723a0a8627.sdkstatcache
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk -o /tmp/b/SDKStatCaches.noindex/appletvos26.5-23L470-688ef53f1462e2c8f657fdc38a81448f49b6f683f7fac10796348a723a0a8627.sdkstatcache
+
+CreateBuildDirectory /tmp/b/Build/Products/Release-appletvos
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    builtin-create-build-directory /tmp/b/Build/Products/Release-appletvos
+
+CreateBuildDirectory /tmp/b/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    builtin-create-build-directory /tmp/b/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/b/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    builtin-create-build-directory /tmp/b/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV-950ef5f88f1595203eca98494cc47540-VFS-appletvos/all-product-headers.yaml
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV-950ef5f88f1595203eca98494cc47540-VFS-appletvos/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/b/Build/Intermediates.noindex/EagerLinkingTBDs/Release-appletvos
+    cd /Users/runner/work/aditv/aditv/appletv/AdiTV.xcodeproj
+    builtin-create-build-directory /tmp/b/Build/Intermediates.noindex/EagerLinkingTBDs/Release-appletvos
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_const_extract_protocols.json (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftFileList (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftFileList
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftConstValuesFileList (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.LinkFileList (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.LinkFileList
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-OutputFileMap.json (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.hmap (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.hmap
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.DependencyStaticMetadataFileList (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.DependencyMetadataFileList (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-project-headers.hmap (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-own-target-headers.hmap (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-generated-files.hmap (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-target-headers.hmap (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-non-framework-target-headers.hmap (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    write-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-non-framework-target-headers.hmap
+
+MkDir /tmp/b/Build/Products/Release-appletvos/AdiTV.app (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /bin/mkdir -p /tmp/b/Build/Products/Release-appletvos/AdiTV.app
+
+MkDir /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/thinned (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /bin/mkdir -p /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/thinned
+
+MkDir /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/unthinned (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /bin/mkdir -p /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/aditv/aditv/appletv/Zrodlo/Obrazy.xcassets (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/aditv/aditv/appletv/Zrodlo/Obrazy.xcassets --compile /tmp/b/Build/Products/Release-appletvos/AdiTV.app --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_dependencies --output-partial-info-plist /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist --app-icon Ikona --launch-image LaunchImage --compress-pngs --enable-on-demand-resources YES --development-region en --leaderboard-identifier-prefix AdiTV.game-center.leaderboard. --leaderboard-set-identifier-prefix AdiTV.game-center.leaderboard-set. --target-device tv --minimum-deployment-target 17.0 --platform appletvos --bundle-identifier pl.adi.aditv --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /tmp/b/Build/Products/Release-appletvos/AdiTV.app /Users/runner/work/aditv/aditv/appletv/Zrodlo/Obrazy.xcassets (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/aditv/aditv/appletv/Zrodlo/Obrazy.xcassets --compile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist_thinned --app-icon Ikona --launch-image LaunchImage --compress-pngs --enable-on-demand-resources YES --development-region en --leaderboard-identifier-prefix AdiTV.game-center.leaderboard. --leaderboard-set-identifier-prefix AdiTV.game-center.leaderboard-set. --target-device tv --minimum-deployment-target 17.0 --platform appletvos
+/* com.apple.actool.compilation-results */
+/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist_thinned
+/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver AdiTV normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdiTV -O -whole-module-optimization @/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk -target arm64-apple-tvos17.0 -g -module-cache-path /tmp/b/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/b/Build/Products/Release-appletvos -F /tmp/b/Build/Products/Release-appletvos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /tmp/b/SDKStatCaches.noindex/appletvos26.5-23L470-688ef53f1462e2c8f657fdc38a81448f49b6f683f7fac10796348a723a0a8627.sdkstatcache -output-file-map /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/b/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/b/ModuleCache.noindex -sdk-module-cache-path /tmp/b/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/b/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-generated-files.hmap -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-own-target-headers.hmap -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-project-headers.hmap -Xcc -I/tmp/b/Build/Products/Release-appletvos/include -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources-normal/arm64 -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/arm64 -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-Swift.h -working-directory /Users/runner/work/aditv/aditv/appletv -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation AdiTV normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdiTV -O -whole-module-optimization @/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk -target arm64-apple-tvos17.0 -g -module-cache-path /tmp/b/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/b/Build/Products/Release-appletvos -F /tmp/b/Build/Products/Release-appletvos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /tmp/b/SDKStatCaches.noindex/appletvos26.5-23L470-688ef53f1462e2c8f657fdc38a81448f49b6f683f7fac10796348a723a0a8627.sdkstatcache -output-file-map /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/b/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/b/ModuleCache.noindex -sdk-module-cache-path /tmp/b/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/b/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-generated-files.hmap -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-own-target-headers.hmap -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-project-headers.hmap -Xcc -I/tmp/b/Build/Products/Release-appletvos/include -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources-normal/arm64 -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/arm64 -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-Swift.h -working-directory /Users/runner/work/aditv/aditv/appletv -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_stdarg-DSAZ42A7DENE7BMU1HOW67NV8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_AvailabilityInternal-9IT8RTUSO79PKPHES8DB8JXDJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_stddef-75SR7J46UNBD7H9U5RT0GYAGW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_float-7AZW5E39WIK9OOITOS1Y6G0Y4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/ptrauth-1ZRFMAMG54GSRA6LJY3HP9FMZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_stdbool-ENJ0J7GAT45L96P250Q7HKRC1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/DeveloperToolsSupport-DCQ9IR7ZEB8YHTU7XO0OW2504.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_SwiftConcurrencyShims-6E19LVUGHAAJ3RLVGN70YQ9B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/ptrcheck-EKK3L6LT2A0H06HPLD4RDQFX8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/SwiftShims-4TWUK5CT7TGGB3S4FXUBEFFY4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_DarwinFoundation1-9TCPV1OJO92KPRQ0QE1AFU557.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_DarwinFoundation2-HICNZF449CEUGAU12DS9PK9F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_limits-DRKFRILNSUF3BDPMLYUZA5OZJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_tgmath-2YMM2880KGAW0WJAJ2JSMFTTE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_stdint-ETLVL8Y01OFH2J503W2RQF1GP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/sys_types-7IN9KHB5G8PXR4THTONCG8S5S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_intrinsics-3KBBAFWGWYNHZQIMIK67782AC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_stdatomic-3ZUMUSCLBARQDKD5GDXEKCQ89.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_DarwinFoundation3-5V4Z8EEJEEUUXEGIY2ZA3ENNQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/_Builtin_inttypes-2QOG19ER4P599IHFCEG1I5DH1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Darwin-B5V55JZI46FY4P95UPG8R56ME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/simd-CF1LL59RZY68U2D2VTWXC9PKE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/ObjectiveC-4T86804AMOMG8O6SBHTAAENXJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/MachO-372YOYBENBM5SI6VVRVL628DX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/os_object-CFPJ5NBZ9BKI0YJN4Z21ZCOE3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/os_workgroup-CPLMQMCSZP27QM8YGFAS6A7QB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Dispatch-71UZVGU9IE9QWMWXAF330N4OY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/dnssd-A6XJ4ZY5KZ5J6ILQ8D39TYSYQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/XPC-4GYF9MZP2F38FPCFWXHRNVXAZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreFoundation-4EZVKBS8C478836OKPZ7I27F2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/os-D666FK049U67VLU113BICJQSS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreGraphics-5KL0HKO08QSTR58OCI9DOV395.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Security-422MN5J2T0ZPOC8R235Q056V1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CFNetwork-EV7ALSC6D2AJBPLAGM9B2QH5O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreAudioTypes-3Z0HZ3TQPQTJSOF3DZXBCS8VM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreText-JHZ2X8T2R2B8GH5USEL1OUXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreAudio-EWG2UTCKTQ24ZKH5UWLR2E6Q4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Foundation-C5HLCNLPY4FUJL5WSR91PSX8P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/ImageIO-64JLFXHR979N1V0BUNAA719CM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Spatial-ANG8LHJMVYO456Z2S66AN2M15.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/UniformTypeIdentifiers-CSJVRTX0YBO3G8BEB7AJWPQYQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Accessibility-BPWUESXMJSITCPZ3ZX8THCBHR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreData-4F7P1TU4633W6TNZE6JE79O8E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Network-B4IAKBT2XXXMLYBM7IMJDJOPB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/DataDetection-67FCPGSY7MUI9QU1B0LPE16K0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/AVRouting-17UFU19SXQY077L3JT3HIETQC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/OSLog-51E3U2U2KDW7QJQYIWE23HDRW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Symbols-3ZT316TMETWWRCYTSM3JHZNWB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/UIUtilities-O0B7GDUNU62HT9MB8RQ4B7E5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreMIDI-80QVTVW8U7I7IE7DD1I5RV1YC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/IOSurface-9LCGU9PJTSMMPXBZ74ZLUHBN3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/UserNotifications-BHSOLFRFXLO8YOGORH0M5QLTS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreTransferable-EEFRKYK1W7X0SG5IWDWT8Z3F2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/MediaAccessibility-76NK0TK7PRK0T3EC9F5CG7B2O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/OpenGLES-BNG7QGY6PJW84GJAQ7FRGQB4Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/AudioToolbox-5E0LO5D1UUHLE5MHA620D5ZDG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/Metal-5F94ASNI90KR4KYUV432JOH6O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreVideo-1YPK8QIZN2IHVY8E7YJUCZPRF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/QuartzCore-CPRTXKEB77LXVMBG0S1UVM9LG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreMedia-DNNWTK9GBDYS9ZQ9EMHWEPF6B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/CoreImage-8FESJQH7LD2M0LZ8FAQJ0OHJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/SwiftUICore-Z9A59JB034KNCNHS9VWVFETJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/AVFAudio-4D8SCFUBOP54L0QXSBVNHEL6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/MediaToolbox-EJ3VT2R0PBL4J29Z992N8RGRL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/UIKit-DVW7I6SXKT5P8F89UPX1RKAHM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/AVFoundation-266J6YZZMOHRK6KH5HAA77KRF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/AVKit-EYTODTNKURCXOAFPT3G4SDK6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/b/ModuleCache.noindex/SwiftUI-HJUH25LWBWBAYDLPG308B2CM.pcm
+
+SwiftCompile normal arm64 Compiling\ Aplikacja.swift,\ Ekrany.swift,\ Serwer.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/aditv/aditv/appletv/Zrodlo/Aplikacja.swift /Users/runner/work/aditv/aditv/appletv/Zrodlo/Ekrany.swift /Users/runner/work/aditv/aditv/appletv/Zrodlo/Serwer.swift /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/AVKit.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Swift.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Metal.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_AVKit_SwiftUI.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/simd.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/XPC.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/MediaAccessibility.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Network.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Combine.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/System.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/TipKit.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Observation.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/os.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64-apple-tvos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64-apple-tvos.swiftmodule /tmp/b/ModuleCache.noindex/AVFAudio-4D8SCFUBOP54L0QXSBVNHEL6.pcm /tmp/b/ModuleCache.noindex/ImageIO-64JLFXHR979N1V0BUNAA719CM.pcm /tmp/b/ModuleCache.noindex/DataDetection-67FCPGSY7MUI9QU1B0LPE16K0.pcm /tmp/b/ModuleCache.noindex/AudioToolbox-5E0LO5D1UUHLE5MHA620D5ZDG.pcm /tmp/b/ModuleCache.noindex/IOSurface-9LCGU9PJTSMMPXBZ74ZLUHBN3.pcm /tmp/b/ModuleCache.noindex/Security-422MN5J2T0ZPOC8R235Q056V1.pcm /tmp/b/ModuleCache.noindex/AVKit-EYTODTNKURCXOAFPT3G4SDK6.pcm /tmp/b/ModuleCache.noindex/_Builtin_tgmath-2YMM2880KGAW0WJAJ2JSMFTTE.pcm /tmp/b/ModuleCache.noindex/MediaAccessibility-76NK0TK7PRK0T3EC9F5CG7B2O.pcm /tmp/b/ModuleCache.noindex/CoreTransferable-EEFRKYK1W7X0SG5IWDWT8Z3F2.pcm /tmp/b/ModuleCache.noindex/_AvailabilityInternal-9IT8RTUSO79PKPHES8DB8JXDJ.pcm /tmp/b/ModuleCache.noindex/UniformTypeIdentifiers-CSJVRTX0YBO3G8BEB7AJWPQYQ.pcm /tmp/b/ModuleCache.noindex/MediaToolbox-EJ3VT2R0PBL4J29Z992N8RGRL.pcm /tmp/b/ModuleCache.noindex/Network-B4IAKBT2XXXMLYBM7IMJDJOPB.pcm /tmp/b/ModuleCache.noindex/_Builtin_stdatomic-3ZUMUSCLBARQDKD5GDXEKCQ89.pcm /tmp/b/ModuleCache.noindex/_Builtin_stdint-ETLVL8Y01OFH2J503W2RQF1GP.pcm /tmp/b/ModuleCache.noindex/ObjectiveC-4T86804AMOMG8O6SBHTAAENXJ.pcm /tmp/b/ModuleCache.noindex/os_object-CFPJ5NBZ9BKI0YJN4Z21ZCOE3.pcm /tmp/b/ModuleCache.noindex/CoreMedia-DNNWTK9GBDYS9ZQ9EMHWEPF6B.pcm /tmp/b/ModuleCache.noindex/Dispatch-71UZVGU9IE9QWMWXAF330N4OY.pcm /tmp/b/ModuleCache.noindex/OSLog-51E3U2U2KDW7QJQYIWE23HDRW.pcm /tmp/b/ModuleCache.noindex/CoreText-JHZ2X8T2R2B8GH5USEL1OUXG.pcm /tmp/b/ModuleCache.noindex/AVRouting-17UFU19SXQY077L3JT3HIETQC.pcm /tmp/b/ModuleCache.noindex/_Builtin_limits-DRKFRILNSUF3BDPMLYUZA5OZJ.pcm /tmp/b/ModuleCache.noindex/os-D666FK049U67VLU113BICJQSS.pcm /tmp/b/ModuleCache.noindex/CoreAudioTypes-3Z0HZ3TQPQTJSOF3DZXBCS8VM.pcm /tmp/b/ModuleCache.noindex/ptrcheck-EKK3L6LT2A0H06HPLD4RDQFX8.pcm /tmp/b/ModuleCache.noindex/simd-CF1LL59RZY68U2D2VTWXC9PKE.pcm /tmp/b/ModuleCache.noindex/sys_types-7IN9KHB5G8PXR4THTONCG8S5S.pcm /tmp/b/ModuleCache.noindex/_SwiftConcurrencyShims-6E19LVUGHAAJ3RLVGN70YQ9B.pcm /tmp/b/ModuleCache.noindex/CoreVideo-1YPK8QIZN2IHVY8E7YJUCZPRF.pcm /tmp/b/ModuleCache.noindex/CoreGraphics-5KL0HKO08QSTR58OCI9DOV395.pcm /tmp/b/ModuleCache.noindex/CoreData-4F7P1TU4633W6TNZE6JE79O8E.pcm /tmp/b/ModuleCache.noindex/SwiftUICore-Z9A59JB034KNCNHS9VWVFETJ.pcm /tmp/b/ModuleCache.noindex/_DarwinFoundation3-5V4Z8EEJEEUUXEGIY2ZA3ENNQ.pcm /tmp/b/ModuleCache.noindex/_DarwinFoundation2-HICNZF449CEUGAU12DS9PK9F.pcm /tmp/b/ModuleCache.noindex/Darwin-B5V55JZI46FY4P95UPG8R56ME.pcm /tmp/b/ModuleCache.noindex/dnssd-A6XJ4ZY5KZ5J6ILQ8D39TYSYQ.pcm /tmp/b/ModuleCache.noindex/Metal-5F94ASNI90KR4KYUV432JOH6O.pcm /tmp/b/ModuleCache.noindex/QuartzCore-CPRTXKEB77LXVMBG0S1UVM9LG.pcm /tmp/b/ModuleCache.noindex/CFNetwork-EV7ALSC6D2AJBPLAGM9B2QH5O.pcm /tmp/b/ModuleCache.noindex/Foundation-C5HLCNLPY4FUJL5WSR91PSX8P.pcm /tmp/b/ModuleCache.noindex/MachO-372YOYBENBM5SI6VVRVL628DX.pcm /tmp/b/ModuleCache.noindex/_Builtin_float-7AZW5E39WIK9OOITOS1Y6G0Y4.pcm /tmp/b/ModuleCache.noindex/_DarwinFoundation1-9TCPV1OJO92KPRQ0QE1AFU557.pcm /tmp/b/ModuleCache.noindex/Symbols-3ZT316TMETWWRCYTSM3JHZNWB.pcm /tmp/b/ModuleCache.noindex/CoreAudio-EWG2UTCKTQ24ZKH5UWLR2E6Q4.pcm /tmp/b/ModuleCache.noindex/AVFoundation-266J6YZZMOHRK6KH5HAA77KRF.pcm /tmp/b/ModuleCache.noindex/SwiftShims-4TWUK5CT7TGGB3S4FXUBEFFY4.pcm /tmp/b/ModuleCache.noindex/_Builtin_stdarg-DSAZ42A7DENE7BMU1HOW67NV8.pcm /tmp/b/ModuleCache.noindex/UIUtilities-O0B7GDUNU62HT9MB8RQ4B7E5.pcm /tmp/b/ModuleCache.noindex/CoreFoundation-4EZVKBS8C478836OKPZ7I27F2.pcm /tmp/b/ModuleCache.noindex/XPC-4GYF9MZP2F38FPCFWXHRNVXAZ.pcm /tmp/b/ModuleCache.noindex/UIKit-DVW7I6SXKT5P8F89UPX1RKAHM.pcm /tmp/b/ModuleCache.noindex/_Builtin_stdbool-ENJ0J7GAT45L96P250Q7HKRC1.pcm /tmp/b/ModuleCache.noindex/_Builtin_inttypes-2QOG19ER4P599IHFCEG1I5DH1.pcm /tmp/b/ModuleCache.noindex/OpenGLES-BNG7QGY6PJW84GJAQ7FRGQB4Z.pcm /tmp/b/ModuleCache.noindex/CoreImage-8FESJQH7LD2M0LZ8FAQJ0OHJ.pcm /tmp/b/ModuleCache.noindex/_Builtin_intrinsics-3KBBAFWGWYNHZQIMIK67782AC.pcm /tmp/b/ModuleCache.noindex/Accessibility-BPWUESXMJSITCPZ3ZX8THCBHR.pcm /tmp/b/ModuleCache.noindex/CoreMIDI-80QVTVW8U7I7IE7DD1I5RV1YC.pcm /tmp/b/ModuleCache.noindex/Spatial-ANG8LHJMVYO456Z2S66AN2M15.pcm /tmp/b/ModuleCache.noindex/os_workgroup-CPLMQMCSZP27QM8YGFAS6A7QB.pcm /tmp/b/ModuleCache.noindex/UserNotifications-BHSOLFRFXLO8YOGORH0M5QLTS.pcm /tmp/b/ModuleCache.noindex/DeveloperToolsSupport-DCQ9IR7ZEB8YHTU7XO0OW2504.pcm /tmp/b/ModuleCache.noindex/SwiftUI-HJUH25LWBWBAYDLPG308B2CM.pcm /tmp/b/ModuleCache.noindex/_Builtin_stddef-75SR7J46UNBD7H9U5RT0GYAGW.pcm /tmp/b/ModuleCache.noindex/ptrauth-1ZRFMAMG54GSRA6LJY3HP9FMZ.pcm /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-dependencies-1.json (in target 'AdiTV' from project 'AdiTV')
+
+CompileSwift normal arm64 (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Aplikacja.swift, Ekrany.swift, Serwer.swift, GeneratedAssetSymbols.swift (in target 'AdiTV' from project 'AdiTV')
+
+SwiftDriver\ Compilation\ Requirements AdiTV normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AdiTV -O -whole-module-optimization @/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk -target arm64-apple-tvos17.0 -g -module-cache-path /tmp/b/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/b/Build/Products/Release-appletvos -F /tmp/b/Build/Products/Release-appletvos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /tmp/b/SDKStatCaches.noindex/appletvos26.5-23L470-688ef53f1462e2c8f657fdc38a81448f49b6f683f7fac10796348a723a0a8627.sdkstatcache -output-file-map /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/b/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/b/ModuleCache.noindex -sdk-module-cache-path /tmp/b/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/b/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-generated-files.hmap -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-own-target-headers.hmap -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV-project-headers.hmap -Xcc -I/tmp/b/Build/Products/Release-appletvos/include -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources-normal/arm64 -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/arm64 -Xcc -I/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-Swift.h -working-directory /Users/runner/work/aditv/aditv/appletv -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/AdiTV-Swift.h /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-Swift.h (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-swiftHeaderTool -arch arm64 /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-Swift.h -o /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/DerivedSources/AdiTV-Swift.h
+
+Copy /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/arm64-apple-tvos.swiftmodule /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftmodule (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftmodule /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/arm64-apple-tvos.swiftmodule
+
+Copy /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/arm64-apple-tvos.swiftdoc /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftdoc (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftdoc /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/arm64-apple-tvos.swiftdoc
+
+Copy /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/arm64-apple-tvos.abi.json /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.abi.json (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.abi.json /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/arm64-apple-tvos.abi.json
+
+Copy /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/Project/arm64-apple-tvos.swiftsourceinfo /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftsourceinfo (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftsourceinfo /tmp/b/Build/Products/Release-appletvos/AdiTV.swiftmodule/Project/arm64-apple-tvos.swiftsourceinfo
+
+Ld /tmp/b/Build/Products/Release-appletvos/AdiTV.app/AdiTV normal (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-tvos17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk -Os -L/tmp/b/Build/Intermediates.noindex/EagerLinkingTBDs/Release-appletvos -L/tmp/b/Build/Products/Release-appletvos -F/tmp/b/Build/Intermediates.noindex/EagerLinkingTBDs/Release-appletvos -F/tmp/b/Build/Products/Release-appletvos -filelist /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_lto.o -Xlinker -dependency_info -Xlinker /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/appletvos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.swiftmodule @/tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV-linker-args.resp -o /tmp/b/Build/Products/Release-appletvos/AdiTV.app/AdiTV
+
+LinkAssetCatalog /Users/runner/work/aditv/aditv/appletv/Zrodlo/Obrazy.xcassets (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-linkAssetCatalog --thinned /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/thinned --thinned-dependencies /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist_unthinned --output /tmp/b/Build/Products/Release-appletvos/AdiTV.app --plist-output /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/b/Build/Products/Release-appletvos/AdiTV.app/Assets.car (in target 'AdiTV' from project 'AdiTV')
+
+ProcessInfoPlistFile /tmp/b/Build/Products/Release-appletvos/AdiTV.app/Info.plist /Users/runner/work/aditv/aditv/appletv/Zrodlo/Info.plist (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-infoPlistUtility /Users/runner/work/aditv/aditv/appletv/Zrodlo/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/b/Build/Products/Release-appletvos/AdiTV.app/PkgInfo -expandbuildsettings -format binary -platform appletvos -additionalcontentfile /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /tmp/b/Build/Products/Release-appletvos/AdiTV.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name AdiTV --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS26.5.sdk --xcode-version 17F113 --platform-family tvOS --deployment-target 17.0 --bundle-identifier pl.adi.aditv --output /tmp/b/Build/Products/Release-appletvos/AdiTV.app --target-triple arm64-apple-tvos17.0 --binary-file /tmp/b/Build/Products/Release-appletvos/AdiTV.app/AdiTV --dependency-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV_dependency_info.dat --stringsdata-file /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftFileList --metadata-file-list /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.DependencyMetadataFileList --static-metadata-file-list /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/AdiTV.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/Objects-normal/arm64/AdiTV.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 12:33:24.642 appintentsmetadataprocessor[37266:91436] Starting appintentsmetadataprocessor export
+2027-01-02 12:33:24.668 appintentsmetadataprocessor[37266:91436] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /tmp/b/Build/Products/Release-appletvos/AdiTV.app (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/b/Build/Products/Release-appletvos/AdiTV.app/AdiTV --scan-folder /tmp/b/Build/Products/Release-appletvos/AdiTV.app/Frameworks --scan-folder /tmp/b/Build/Products/Release-appletvos/AdiTV.app/PlugIns --scan-folder /tmp/b/Build/Products/Release-appletvos/AdiTV.app/SystemExtensions --scan-folder /tmp/b/Build/Products/Release-appletvos/AdiTV.app/Extensions --platform appletvos --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/b/Build/Products/Release-appletvos/AdiTV.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/b/Build/Intermediates.noindex/AdiTV.build/Release-appletvos/AdiTV.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /tmp/b/Build/Products/Release-appletvos/AdiTV.app.dSYM /tmp/b/Build/Products/Release-appletvos/AdiTV.app/AdiTV (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /tmp/b/Build/Products/Release-appletvos/AdiTV.app/AdiTV -o /tmp/b/Build/Products/Release-appletvos/AdiTV.app.dSYM
+
+RegisterExecutionPolicyException /tmp/b/Build/Products/Release-appletvos/AdiTV.app (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-RegisterExecutionPolicyException /tmp/b/Build/Products/Release-appletvos/AdiTV.app
+
+Validate /tmp/b/Build/Products/Release-appletvos/AdiTV.app (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    builtin-validationUtility /tmp/b/Build/Products/Release-appletvos/AdiTV.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/b/Build/Products/Release-appletvos/AdiTV.app (in target 'AdiTV' from project 'AdiTV')
+    cd /Users/runner/work/aditv/aditv/appletv
+    /usr/bin/touch -c /tmp/b/Build/Products/Release-appletvos/AdiTV.app
+
+** BUILD SUCCEEDED **
+
