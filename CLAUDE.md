@@ -119,6 +119,12 @@ Strona z GitHub Pages dodana do ekranu początkowego: https://adi7804.github.io/
 - Klucze localStorage i atrybuty `data-*` z `most.js` nie mogą się powtarzać w `app.js` (`aditv.posrednik`, `data-tel`).
 - Natywny szkic z `iphone/` na gałęzi roboczej jest porzucony: bez płatnego konta Apple wygasałby co 7 dni.
 
+## Apple TV (`appletv/`, gałąź `apple-tv`, test od 2.01.2027)
+- Natywna aplikacja SwiftUI, bo tvOS nie ma widoku strony. Apple TV Adiego: A1842 (4K 1. gen., najwyżej tvOS 26).
+- Push na `apple-tv` buduje na GitHubie (`.github/workflows/appletv.yml`) i odkłada `AdiTV-AppleTV.ipa` oraz zrzuty na gałąź `apple-tv-gotowe`. Ikony robi `appletv/ikona.py`, projekt `xcodegen` z `project.yml`.
+- Plik jest niepodpisany. Podpis darmowym kontem Apple działa 7 dni, dlatego na dole ekranu jest data ważności (`Waznosc`).
+- Login IPTV siedzi w pęku kluczy. Nie pokazuj w błędach adresów, bo zawierają hasło.
+
 ## Synchronizacja
 - Ulubione, obejrzane, `sn`, `cont` i `pos` idą przez pośrednika (`/syn`, magazyn KV `DANE`). Adres: `aditv.posrednik`, na TV w Ustawieniach, Synchronizacja. Każde urządzenie musi mieć ten sam login IPTV.
 - `syn` to mapa `{"f|vod:5":[czas, wartość lub null]}`, wygrywa nowsza zmiana (`synScan`, `synMerge`). Reguła remisu musi być taka sama w `posrednik.js`. `ls()` sam zgłasza zmianę (`synSoon`), w trakcie filmu nic nie nadpisujemy.

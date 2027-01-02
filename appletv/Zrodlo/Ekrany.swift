@@ -16,9 +16,9 @@ struct Logowanie: View {
             Text("Zaloguj się do swojej listy IPTV").font(.system(size: 40, weight: .bold))
             Text("Najłatwiej wpisać to z iPhone'a: wejdź w pole, a na telefonie pojawi się klawiatura.")
                 .font(.system(size: 28)).foregroundColor(Barwa.szary)
-            TextField("Adres serwera, np. http://serwer.pl:8080", text: $url).keyboardType(.URL).textContentType(.URL)
-            TextField("Login", text: $user).textContentType(.username)
-            SecureField("Hasło", text: $pass).textContentType(.password)
+            TextField("Adres serwera", text: $url).keyboardType(.URL).textContentType(.URL).modifier(Pole())
+            TextField("Login", text: $user).textContentType(.username).modifier(Pole())
+            SecureField("Hasło", text: $pass).textContentType(.password).modifier(Pole())
             if let blad { Text(blad).font(.system(size: 30, weight: .semibold)).foregroundColor(Barwa.czerwony) }
             HStack(spacing: 30) {
                 Button(trwa ? "Łączę…" : "Zaloguj") { Task { await zaloguj() } }.disabled(trwa)
@@ -45,6 +45,12 @@ struct Logowanie: View {
     }
 }
 
+struct Pole: ViewModifier {
+    func body(content: Content) -> some View {
+        content.background(Barwa.pole, in: Capsule()).overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 2))
+    }
+}
+
 struct Kanaly: View {
     @EnvironmentObject private var stan: Stan
     @State private var wybrana: String?
@@ -67,7 +73,10 @@ struct Kanaly: View {
             tresc
             Stopka()
         }
-        .task { if stan.kategorie.isEmpty { await stan.wczytaj() } }
+        .task {
+            if ProcessInfo.processInfo.arguments.contains("-film") { film = .test }
+            if stan.kategorie.isEmpty { await stan.wczytaj() }
+        }
         .fullScreenCover(item: $film) { Ogladanie(film: $0) }
         .alert("Wylogować z listy IPTV?", isPresented: $pytaj) {
             Button("Wyloguj", role: .destructive) { stan.wyloguj() }
@@ -101,9 +110,9 @@ struct Kanaly: View {
                         ForEach(lista) { k in
                             Button { otworz(k) } label: { Kafelek(kanal: k) }.buttonStyle(Wiersz())
                         }
-                    }.padding(12)
+                    }.padding(12).frame(maxWidth: .infinity)
                 }
-                .id(wybrana).focusSection()
+                .frame(maxWidth: .infinity).id(wybrana).focusSection()
             }
         }
     }
@@ -121,10 +130,10 @@ struct Kafelek: View {
         HStack(spacing: 20) {
             AsyncImage(url: kanal.logo) { $0.resizable().scaledToFit() } placeholder: {
                 Image(systemName: "tv").foregroundColor(Barwa.szary)
-            }.frame(width: 90, height: 64)
-            Text(kanal.nazwa).lineLimit(2).multilineTextAlignment(.leading)
-            Spacer(minLength: 0)
-        }.frame(height: 84)
+            }.frame(width: 84, height: 60)
+            Text(kanal.nazwa).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }.frame(height: 84).frame(maxWidth: .infinity)
     }
 }
 

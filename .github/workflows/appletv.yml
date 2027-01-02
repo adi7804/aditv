@@ -37,6 +37,7 @@ jobs:
           xcrun simctl install "$U" /tmp/s/Build/Products/Release-appletvsimulator/AdiTV.app
           xcrun simctl launch "$U" pl.adi.aditv -pokaz; sleep 12; xcrun simctl io "$U" screenshot /tmp/wynik/kanaly.png
           xcrun simctl terminate "$U" pl.adi.aditv; xcrun simctl launch "$U" pl.adi.aditv; sleep 10; xcrun simctl io "$U" screenshot /tmp/wynik/logowanie.png
+          xcrun simctl terminate "$U" pl.adi.aditv; xcrun simctl launch "$U" pl.adi.aditv -pokaz -film; sleep 25; xcrun simctl io "$U" screenshot /tmp/wynik/odtwarzanie.png
       - name: Odlozenie plikow
         if: always()
         run: |
