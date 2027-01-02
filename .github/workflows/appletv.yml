@@ -1,0 +1,45 @@
+# Buduje Adi TV na Apple TV i odklada gotowy plik na galaz apple-tv-gotowe.
+name: Apple TV
+on:
+  push:
+    branches: [apple-tv]
+    paths: ['appletv/**', '.github/workflows/appletv.yml']
+permissions:
+  contents: write
+concurrency: { group: appletv, cancel-in-progress: true }
+jobs:
+  buduj:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Narzedzia
+        run: |
+          brew install xcodegen
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pillow
+          xcodebuild -version; xcodebuild -showsdks | grep -i tv; xcrun simctl list devices available | grep -A8 tvOS || true
+      - name: Budowanie
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/wynik
+          cd appletv && /tmp/v/bin/python ikona.py && xcodegen
+          xcodebuild -project AdiTV.xcodeproj -scheme AdiTV -configuration Release -sdk appletvos -destination 'generic/platform=tvOS' -derivedDataPath /tmp/b CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/wynik/log.txt | grep -E "error:|warning:|BUILD" || true
+          mkdir -p /tmp/p/Payload && cp -R /tmp/b/Build/Products/Release-appletvos/AdiTV.app /tmp/p/Payload/
+          cd /tmp/p && zip -qry /tmp/wynik/AdiTV-AppleTV.ipa Payload
+      - name: Podglad w symulatorze
+        continue-on-error: true
+        timeout-minutes: 15
+        working-directory: appletv
+        run: |
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'tvOS' in k for x in v))")
+          xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b
+          xcodebuild -project AdiTV.xcodeproj -scheme AdiTV -configuration Release -sdk appletvsimulator -destination "id=$U" -derivedDataPath /tmp/s CODE_SIGNING_ALLOWED=NO build | tail -5
+          xcrun simctl install "$U" /tmp/s/Build/Products/Release-appletvsimulator/AdiTV.app
+          xcrun simctl launch "$U" pl.adi.aditv -pokaz; sleep 12; xcrun simctl io "$U" screenshot /tmp/wynik/kanaly.png
+          xcrun simctl terminate "$U" pl.adi.aditv; xcrun simctl launch "$U" pl.adi.aditv; sleep 10; xcrun simctl io "$U" screenshot /tmp/wynik/logowanie.png
+      - name: Odlozenie plikow
+        if: always()
+        run: |
+          cd /tmp/wynik && ls -la && git init -q -b apple-tv-gotowe && git add -A
+          git -c user.name=budowanie -c user.email=budowanie@users.noreply.github.com commit -qm "Budowanie ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apple-tv-gotowe

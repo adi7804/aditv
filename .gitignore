@@ -1,3 +1,6 @@
 *.wgt
 podglad*.html
 __pycache__/
+appletv/AdiTV.xcodeproj/
+appletv/Zrodlo/Obrazy.xcassets/
+appletv/Zrodlo/Info.plist
